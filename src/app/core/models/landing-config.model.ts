@@ -108,8 +108,6 @@ export interface UiLabels {
   goToSlide: string;
   carousel: string;
   slide: string;
-  loading: string;
-  loadError: string;
 }
 
 export interface SectionConfig<K extends SectionKey, D> {

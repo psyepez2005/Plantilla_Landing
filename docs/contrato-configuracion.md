@@ -53,7 +53,9 @@ está en `docs/variantes.md`.
 ## `ui`
 
 Todos ✅, de tipo string: `openMenu`, `closeMenu`, `mainNavigation`, `previous`, `next`, `goToSlide`, `carousel`,
-`slide`, `loading`, `loadError`. Se usan en `aria-label` y en los mensajes de carga/error.
+`slide`. Se usan en `aria-label` y roles de los carruseles y del menú.
+
+Los mensajes de carga y error se muestran antes de tener la configuración, así que viven en `environment.bootMessages`.
 
 ## `header`
 
@@ -212,7 +214,7 @@ El ejemplo completo con todos los datos del diseño es `public/mock/landing-conf
     },
     "radii": { "sm": "4px", "md": "8px", "lg": "16px", "xl": "24px" }
   },
-  "ui": { "openMenu": "Abrir menú", "closeMenu": "Cerrar menú", "mainNavigation": "Navegación principal", "previous": "Anterior", "next": "Siguiente", "goToSlide": "Ir al elemento", "carousel": "carrusel", "slide": "elemento", "loading": "Cargando…", "loadError": "No se pudo cargar el contenido." },
+  "ui": { "openMenu": "Abrir menú", "closeMenu": "Cerrar menú", "mainNavigation": "Navegación principal", "previous": "Anterior", "next": "Siguiente", "goToSlide": "Ir al elemento", "carousel": "carrusel", "slide": "elemento" },
   "header": { "navItems": [{ "label": "Inicio", "target": "inicio" }, { "label": "Contacto", "target": "contacto" }] },
   "sections": {
     "hero": {

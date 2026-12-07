@@ -51,9 +51,7 @@
     "next": "Siguiente",
     "goToSlide": "Ir al elemento",
     "carousel": "carrusel",
-    "slide": "elemento",
-    "loading": "Cargando…",
-    "loadError": "No se pudo cargar el contenido de la página."
+    "slide": "elemento"
   },
   "header": {
     "navItems": [

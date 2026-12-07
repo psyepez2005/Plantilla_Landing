@@ -1,0 +1,42 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
+/**
+ * Títulos de sección del diseño:
+ * - `eyebrow`: eyebrow en mayúsculas + H2 (Servicios, Casos, Equipo, Sobre nosotros, Contacto).
+ * - `lined`: título en mayúsculas entre dos líneas (Clientes, Testimonios).
+ */
+@Component({
+  selector: 'app-section-title',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block' },
+  template: `
+    @if (mode() === 'lined') {
+      <div class="flex items-center gap-4 md:gap-6">
+        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+        <h2 class="text-heading-section shrink text-center text-ink" [id]="headingId()">{{ title() }}</h2>
+        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+      </div>
+    } @else {
+      <div class="flex flex-col gap-4 md:gap-6" [class]="alignClass[align()]">
+        @if (eyebrow()) {
+          <p class="text-eyebrow text-accent">{{ eyebrow() }}</p>
+        }
+        <h2 class="text-section-title text-heading" [id]="headingId()">{{ title() }}</h2>
+      </div>
+    }
+  `,
+})
+export class SectionTitle {
+  readonly title = input.required<string>();
+  readonly eyebrow = input<string>('');
+  readonly mode = input<'eyebrow' | 'lined'>('eyebrow');
+  /** `center-md`: alineado a la izquierda en móvil y centrado desde md. */
+  readonly align = input<'start' | 'center' | 'center-md'>('start');
+  readonly headingId = input<string | null>(null);
+
+  protected readonly alignClass = {
+    start: '',
+    center: 'items-center text-center',
+    'center-md': 'md:items-center md:text-center',
+  } as const;
+}

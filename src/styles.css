@@ -1,1 +1,157 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/*
+ * Tema: ThemeService escribe las variables --lp-* en :root a partir de config.theme.
+ * Los valores de aquí son solo el respaldo mientras carga la configuración.
+ */
+:root {
+  --lp-color-primary: #c8202f;
+  --lp-color-primary-dark: #a21726;
+  --lp-color-accent: #d51f36;
+  --lp-color-ink: #1a1a1c;
+  --lp-color-heading: #0f172a;
+  --lp-color-body: #2a2a2c;
+  --lp-color-muted: #6e6e73;
+  --lp-color-secondary: #808285;
+  --lp-color-line: #e2e2e5;
+  --lp-color-surface: #ffffff;
+  --lp-color-surface-alt: #f4f4f5;
+  --lp-color-surface-dark: #2a2a2c;
+  --lp-color-on-dark: #ffffff;
+  --lp-color-overlay-start: #0f172a;
+  --lp-color-overlay-middle: #18181b;
+  --lp-color-overlay-end: #991b1b;
+  --lp-font-body: ui-sans-serif, system-ui, sans-serif;
+  --lp-font-heading: ui-sans-serif, system-ui, sans-serif;
+  --lp-font-label: ui-sans-serif, system-ui, sans-serif;
+  --lp-font-accent: ui-sans-serif, system-ui, sans-serif;
+  --lp-radius-sm: 4px;
+  --lp-radius-md: 8px;
+  --lp-radius-lg: 16px;
+  --lp-radius-xl: 24px;
+}
+
+@theme inline {
+  --color-primary: var(--lp-color-primary);
+  --color-primary-dark: var(--lp-color-primary-dark);
+  --color-accent: var(--lp-color-accent);
+  --color-ink: var(--lp-color-ink);
+  --color-heading: var(--lp-color-heading);
+  --color-body: var(--lp-color-body);
+  --color-muted: var(--lp-color-muted);
+  --color-secondary: var(--lp-color-secondary);
+  --color-line: var(--lp-color-line);
+  --color-surface: var(--lp-color-surface);
+  --color-surface-alt: var(--lp-color-surface-alt);
+  --color-surface-dark: var(--lp-color-surface-dark);
+  --color-on-dark: var(--lp-color-on-dark);
+  --color-overlay-start: var(--lp-color-overlay-start);
+  --color-overlay-middle: var(--lp-color-overlay-middle);
+  --color-overlay-end: var(--lp-color-overlay-end);
+
+  --font-body: var(--lp-font-body);
+  --font-heading: var(--lp-font-heading);
+  --font-label: var(--lp-font-label);
+  --font-accent: var(--lp-font-accent);
+
+  --radius-sm: var(--lp-radius-sm);
+  --radius-md: var(--lp-radius-md);
+  --radius-lg: var(--lp-radius-lg);
+  --radius-xl: var(--lp-radius-xl);
+}
+
+/* Contenedor de contenido: 1200px de referencia con márgenes laterales en pantallas chicas. */
+@utility container-lp {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--lp-gutter, 20px));
+  margin-inline: auto;
+  padding-inline: var(--lp-gutter, 20px);
+  @media (width >= 48rem) {
+    --lp-gutter: 32px;
+  }
+}
+
+/* Tipografía del diseño (escala de Figma). */
+@utility text-eyebrow {
+  font-family: var(--lp-font-label);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility text-section-title {
+  font-family: var(--lp-font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.025em;
+  @media (width >= 48rem) {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+@utility text-label-nav {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility text-label-button {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility text-heading-section {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--lp-font-body);
+    color: var(--lp-color-ink);
+    background-color: var(--lp-color-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--lp-color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Marquesina de logos (sección Clientes). */
+@keyframes lp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
