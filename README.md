@@ -1,0 +1,37 @@
+# Landing Punto Pymes (maqueta)
+
+Maqueta de una landing de una sola página en **Angular 22 + Tailwind CSS v4**, construida a partir del Figma
+`Plantilla_Landing` (frame `FINAL - Landing - Desktop (1440)`).
+
+Todo el contenido (textos, imágenes, enlaces, colores y fuentes) sale de un JSON de configuración. Hoy ese JSON es un
+mock; cuando exista el backend del SetPanel solo hay que cambiar la URL.
+
+## Cómo correrlo
+
+```bash
+npm install
+npm start          # http://localhost:4200
+npm run build      # compilación de producción en dist/
+```
+
+## De mock a API
+
+La configuración se carga en un único punto: `src/app/core/services/landing-config.service.ts`.
+
+1. Cambia `landingConfigUrl` en `src/environments/environment.ts` por la URL del endpoint.
+2. Si la respuesta del backend no tiene exactamente la forma de `LandingConfig`, adapta
+   `src/app/core/services/landing-config.mapper.ts`.
+
+Ningún componente llama a `HttpClient`. El contrato está documentado en `docs/contrato-configuracion.md`.
+
+## Botón temporal de variantes
+
+Cada sección con más de una variante muestra un botón `Variante n/m` en su esquina superior derecha. Sirve para revisar
+los diseños mientras el SetPanel no existe.
+
+- Para ocultarlo: `showVariantSwitcher: false` en `src/environments/environment.ts`.
+- Para eliminarlo del todo: borra `src/app/shared/ui/variant-switcher/`,
+  `src/app/core/services/variant-state.service.ts` y los usos marcados con
+  `// TEMPORAL: eliminar cuando el SetPanel configure el layout` (solo en `landing.page.ts`/`.html`).
+
+El catálogo de variantes está en `docs/variantes.md`.
