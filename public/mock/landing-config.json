@@ -1,0 +1,328 @@
+{
+  "company": {
+    "name": "Punto Pymes",
+    "logo": { "url": "mock/images/brand/logo-horizontal.svg", "alt": "Punto Pymes, Software development center" },
+    "slogan": "Software development center"
+  },
+  "theme": {
+    "colors": {
+      "primary": "#c8202f",
+      "primaryDark": "#a21726",
+      "accent": "#d51f36",
+      "ink": "#1a1a1c",
+      "heading": "#0f172a",
+      "body": "#2a2a2c",
+      "muted": "#6e6e73",
+      "secondary": "#808285",
+      "line": "#e2e2e5",
+      "surface": "#ffffff",
+      "surfaceAlt": "#f4f4f5",
+      "surfaceDark": "#2a2a2c",
+      "onDark": "#ffffff",
+      "overlayStart": "#0f172a",
+      "overlayMiddle": "#18181b",
+      "overlayEnd": "#991b1b"
+    },
+    "fonts": {
+      "body": {
+        "family": "'Montserrat', ui-sans-serif, system-ui, sans-serif",
+        "url": "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      },
+      "heading": {
+        "family": "'Montserrat', ui-sans-serif, system-ui, sans-serif",
+        "url": "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      },
+      "label": {
+        "family": "'Inter', ui-sans-serif, system-ui, sans-serif",
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap"
+      },
+      "accent": {
+        "family": "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
+        "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      }
+    },
+    "radii": { "sm": "4px", "md": "8px", "lg": "16px", "xl": "24px" }
+  },
+  "ui": {
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "mainNavigation": "Navegación principal",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "goToSlide": "Ir al elemento",
+    "carousel": "carrusel",
+    "slide": "elemento",
+    "loading": "Cargando…",
+    "loadError": "No se pudo cargar el contenido de la página."
+  },
+  "header": {
+    "navItems": [
+      { "label": "Inicio", "target": "inicio" },
+      { "label": "Nosotros", "target": "nosotros" },
+      { "label": "Servicios", "target": "servicios" },
+      { "label": "Proyectos", "target": "proyectos" },
+      { "label": "Equipo", "target": "equipo" },
+      { "label": "Contacto", "target": "contacto" }
+    ]
+  },
+  "sections": {
+    "hero": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "inicio",
+      "data": {
+        "autoplayMs": 7000,
+        "slides": [
+          {
+            "background": { "url": "mock/images/hero/hero-1.jpg", "alt": "Equipo de desarrollo trabajando en una oficina" },
+            "title": "Soluciones tecnológicas para tu empresa",
+            "subtitle": "Transformamos tu negocio con software a medida, sistemas ERP y nuevas tecnologías. Te acompañamos en cada paso del camino.",
+            "buttons": [
+              { "label": "Contáctanos ahora", "url": "#contacto", "style": "primary" },
+              { "label": "Conoce nuestra cultura", "url": "#nosotros", "style": "secondary" }
+            ]
+          },
+          {
+            "background": { "url": "mock/images/services/qallar.jpg", "alt": "Ingenieros revisando código frente a varios monitores" },
+            "title": "Plataformas propias y desarrollo a medida",
+            "subtitle": "Sistema ERP integral y facturación electrónica homologada por el SRI para empresas y pymes en crecimiento.",
+            "buttons": [
+              { "label": "Contáctanos ahora", "url": "#contacto", "style": "primary" },
+              { "label": "Conoce nuestra cultura", "url": "#nosotros", "style": "secondary" }
+            ]
+          }
+        ]
+      }
+    },
+    "clients": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "clientes",
+      "data": {
+        "title": "Empresas que confían en nosotros",
+        "companies": [
+          { "name": "CFL", "logo": { "url": "mock/images/clients/cfl.png", "alt": "CFL" } },
+          { "name": "Cámara de Comercio de Loja", "logo": { "url": "mock/images/clients/camara-comercio-loja.png", "alt": "Cámara de Comercio de Loja" } },
+          { "name": "Colegio de Abogados", "logo": { "url": "mock/images/clients/colegio-abogados.png", "alt": "Colegio de Abogados" } },
+          { "name": "Home Construye", "logo": { "url": "mock/images/clients/home-construye.png", "alt": "Home Construye" } },
+          { "name": "Bogati", "logo": { "url": "mock/images/clients/bogati.png", "alt": "Bogati" } },
+          { "name": "Rosal del Sol", "logo": { "url": "mock/images/clients/rosal-del-sol.png", "alt": "Hostería Rosal del Sol" } },
+          { "name": "Ceramiccenter", "logo": { "url": "mock/images/clients/ceramiccenter.png", "alt": "Ceramiccenter" } },
+          { "name": "El Carbonero", "logo": { "url": "mock/images/clients/carbonero.png", "alt": "El Carbonero Mirador" } },
+          { "name": "SushiCat", "logo": { "url": "mock/images/clients/sushicat.png", "alt": "SushiCat" } },
+          { "name": "Pirata Cordovez", "logo": { "url": "mock/images/clients/pirata-cordovez.png", "alt": "Pirata Cordovez" } },
+          { "name": "Bolivariano", "logo": { "url": "mock/images/clients/bolivariano.png", "alt": "Bolivariano" } },
+          { "name": "Hotel Internacional", "logo": { "url": "mock/images/clients/hotel-internacional.png", "alt": "Hotel Internacional" } },
+          { "name": "Aguilar", "logo": { "url": "mock/images/clients/aguilar.png", "alt": "Aguilar Librería y Papelería" } },
+          { "name": "Motos Erazo", "logo": { "url": "mock/images/clients/motos-erazo.png", "alt": "Motos Erazo" } },
+          { "name": "Clínica Automotriz", "logo": { "url": "mock/images/clients/clinica-automotriz.png", "alt": "Clínica Automotriz" } },
+          { "name": "Trans Ramón", "logo": { "url": "mock/images/clients/trans-ramon.png", "alt": "Trans Ramón S.A." } },
+          { "name": "Simar", "logo": { "url": "mock/images/clients/simar.png", "alt": "Simar Constructores" } },
+          { "name": "Flandoli", "logo": { "url": "mock/images/clients/flandoli.png", "alt": "Productos Flandoli" } },
+          { "name": "Master PC", "logo": { "url": "mock/images/clients/master-pc.png", "alt": "Master PC en movimiento" } },
+          { "name": "Soda Bar", "logo": { "url": "mock/images/clients/soda-bar.png", "alt": "Soda Bar" } },
+          { "name": "Copy One", "logo": { "url": "mock/images/clients/copy-one.png", "alt": "Copy One" } },
+          { "name": "Globa Limpio", "logo": { "url": "mock/images/clients/globa-limpio.png", "alt": "Globa Limpio" } },
+          { "name": "Fumilimpieza", "logo": { "url": "mock/images/clients/fumilimpieza.png", "alt": "Fumilimpieza" } },
+          { "name": "Universidad Nacional de Loja", "logo": { "url": "mock/images/clients/unl.png", "alt": "Universidad Nacional de Loja" } }
+        ]
+      }
+    },
+    "services": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "servicios",
+      "data": {
+        "eyebrow": "Nuestro servicios",
+        "title": "Plataformas propias y desarrollo a medida",
+        "items": [
+          {
+            "image": { "url": "mock/images/services/billingsof.png", "alt": "Monitor con el dashboard empresarial de BillingSof" },
+            "title": "BillingSof",
+            "description": "Sistema ERP integral y facturación electrónica homologada por el SRI para empresas y pymes en crecimiento."
+          },
+          {
+            "image": { "url": "mock/images/services/qallar.jpg", "alt": "Dos ingenieros de software colaborando frente a monitores con código" },
+            "title": "Qallar",
+            "description": "Unidad de Desarrollo Web Custom & Blockchain"
+          },
+          {
+            "image": { "url": "mock/images/services/realidad-virtual.png", "alt": "Profesionales usando visores de realidad virtual frente a una simulación 3D" },
+            "title": "Realidad virtual",
+            "description": "Simulaciones inmersivas y gemelos digitales 3D para capacitación industrial, prevención de riesgos y arquitectura."
+          },
+          {
+            "image": { "url": "mock/images/services/software-a-medida.png", "alt": "Desarrolladora de software trabajando en una estación multimonitor" },
+            "title": "Software a medida",
+            "description": "Diseño y desarrollo ágil de arquitecturas web, móviles y APIs escalables adaptadas a tus procesos de negocio específicos."
+          },
+          {
+            "image": { "url": "mock/images/services/soporte.png", "alt": "Ingenieros de infraestructura supervisando servidores en un centro de datos" },
+            "title": "Soporte y mantenimiento",
+            "description": "Continuidad operativa, monitoreo de infraestructura cloud 24/7 y seguridad perimetral para plataformas críticas de misión comercial."
+          }
+        ]
+      }
+    },
+    "successCases": {
+      "enabled": true,
+      "layout": "v2",
+      "anchorId": "proyectos",
+      "data": {
+        "eyebrow": "Casos de éxito",
+        "title": "Implementaciones que respaldan nuestro trabajo",
+        "cases": [
+          {
+            "image": { "url": "mock/images/cases/secohia.png", "alt": "Supervisora en una operación minera con camiones de carga" },
+            "title": "Secohia",
+            "description": "Sistema integral de control operativo, gestión de maquinaria pesada y trazabilidad logística en tiempo real para operaciones mineras."
+          },
+          {
+            "image": { "url": "mock/images/cases/mecanica.png", "alt": "Mecánicos atendiendo un vehículo en un taller automotriz" },
+            "title": "Mecánica Loja",
+            "description": "Plataforma web de gestión de órdenes de taller automotriz, control de inventario de repuestos y facturación electrónica automatizada."
+          },
+          {
+            "image": { "url": "mock/images/cases/restaurante.png", "alt": "Personal de un restaurante usando un punto de venta digital" },
+            "title": "Restaurante",
+            "description": "Ecosistema digital de punto de venta, comandas conectadas a cocina en tiempo real y control de costos para múltiples sucursales."
+          }
+        ]
+      }
+    },
+    "cta": {
+      "enabled": true,
+      "layout": "v2",
+      "anchorId": "solicitar-informacion",
+      "data": {
+        "title": "Impulsa tu negocio con tecnología a tu medida",
+        "subtitle": "Desde un sistema ERP hasta una aplicación web o móvil: diseñamos, desarrollamos y damos soporte a la solución que tu empresa necesita para crecer.",
+        "buttons": [{ "label": "Solicitar información", "url": "#contacto", "style": "primary" }]
+      }
+    },
+    "about": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "nosotros",
+      "data": {
+        "eyebrow": "Sobre nosotros",
+        "title": "Ingeniería ecuatoriana enfocada en resultados reales",
+        "description": "Somos una compañía tecnológica especializada en desarrollo de software empresarial y sistemas ERP cloud en Ecuador, impulsando la digitalización y el crecimiento de organizaciones de alto rendimiento.",
+        "descriptionLabel": "Quiénes somos",
+        "textBlocks": [
+          {
+            "title": "Misión",
+            "text": "Desarrollar soluciones tecnológicas innovadoras que impulsen la productividad y competitividad de nuestros clientes en cada industria con código seguro y metodologías ágiles."
+          },
+          {
+            "title": "Visión",
+            "text": "Ser el referente líder en desarrollo de software empresarial en Ecuador, creando plataformas escalables de alto impacto y soporte técnico local preferente."
+          }
+        ]
+      }
+    },
+    "stats": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "cifras",
+      "data": {
+        "stats": [
+          { "value": "10+", "label": "Años de experiencia", "icon": { "url": "mock/images/icons/reloj.svg", "alt": "" } },
+          { "value": "14+", "label": "Plataformas desarrolladas", "icon": { "url": "mock/images/icons/capas.svg", "alt": "" } },
+          { "value": "12", "label": "Industrias atendidas", "icon": { "url": "mock/images/icons/edificio.svg", "alt": "" } },
+          { "value": "2", "label": "Oficinas en Ecuador", "icon": { "url": "mock/images/icons/ubicacion-kpi.svg", "alt": "" } }
+        ]
+      }
+    },
+    "team": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "equipo",
+      "data": {
+        "eyebrow": "Nuestro equipo",
+        "title": "Profesionales al frente de cada entrega",
+        "members": [
+          { "photo": { "url": "mock/images/team/carlos-andrade.png", "alt": "Carlos Andrade" }, "name": "Carlos Andrade", "role": "Gerente General" },
+          { "photo": { "url": "mock/images/team/maria-fernanda-torres.png", "alt": "María Fernanda Torres" }, "name": "María Fernanda Torres", "role": "Directora de Operaciones" },
+          { "photo": { "url": "mock/images/team/luis-paredes.png", "alt": "Luis Paredes" }, "name": "Luis Paredes", "role": "Líder de Desarrollo" }
+        ]
+      }
+    },
+    "testimonials": {
+      "enabled": true,
+      "layout": "v2",
+      "anchorId": "testimonios",
+      "data": {
+        "title": "Lo que dicen nuestros clientes",
+        "items": [
+          {
+            "quote": "Gracias al equipo de PuntoPymes digitalizamos la gestión de nuestro negocio. El soporte es muy bueno y las entregas siempre llegaron a tiempo.",
+            "author": "Erick Rodas",
+            "role": "CEO",
+            "company": "COMAPYMES",
+            "photo": { "url": "mock/images/testimonials/erick-rodas.png", "alt": "Erick Rodas" }
+          },
+          {
+            "quote": "Testimonio de otro cliente: aquí va su opinión sobre el servicio recibido y los resultados obtenidos.",
+            "author": "Nombre del cliente",
+            "role": "Cargo",
+            "company": "Empresa",
+            "photo": { "url": "mock/images/testimonials/cliente.png", "alt": "Foto del cliente" }
+          },
+          {
+            "quote": "Testimonio de otro cliente: aquí va su opinión sobre el servicio recibido y los resultados obtenidos.",
+            "author": "Nombre del cliente",
+            "role": "Cargo",
+            "company": "Empresa",
+            "photo": { "url": null, "alt": "Foto del cliente" }
+          }
+        ]
+      }
+    },
+    "contact": {
+      "enabled": true,
+      "layout": "v1",
+      "anchorId": "contacto",
+      "data": {
+        "eyebrow": "Contacto",
+        "title": "Conversemos sobre tu proyecto",
+        "items": [
+          { "icon": { "url": "mock/images/icons/ubicacion.svg", "alt": "" }, "label": "Oficina Loja:", "value": "Azuay 12606 y Bernardo Valdivieso" },
+          { "icon": { "url": "mock/images/icons/ubicacion.svg", "alt": "" }, "label": "Oficina Quito Sur:", "value": "Galte S9-78 y Rodrigo de Chávez" },
+          { "icon": { "url": "mock/images/icons/telefono.svg", "alt": "" }, "label": "WhatsApp:", "value": "+593 96 746 0127", "url": "https://wa.me/593967460127" },
+          { "icon": { "url": "mock/images/icons/correo.svg", "alt": "" }, "label": "Correo electrónico:", "value": "puntopymes@sofpymes.com", "url": "mailto:puntopymes@sofpymes.com" }
+        ],
+        "map": { "lat": -3.99862, "lng": -79.20105, "zoom": 16, "pinLabel": "PuntoPymes Matriz" }
+      }
+    }
+  },
+  "footer": {
+    "brand": {
+      "logo": { "url": "mock/images/brand/logo-horizontal-blanco.svg", "alt": "Punto Pymes, Software development center" },
+      "name": "Punto Pymes",
+      "descriptor": "Software development center"
+    },
+    "description": "Somos una organización que contribuye al desarrollo de las empresas mediante sistemas tecnológicos que facilitan su funcionamiento.",
+    "socialsLabel": "Síguenos",
+    "socials": [
+      { "network": "Facebook", "url": "https://www.facebook.com/", "iconUrl": "mock/images/icons/facebook.svg" },
+      { "network": "Instagram", "url": "https://www.instagram.com/", "iconUrl": "mock/images/icons/instagram.svg" },
+      { "network": "LinkedIn", "url": "https://www.linkedin.com/", "iconUrl": "mock/images/icons/linkedin.svg" },
+      { "network": "YouTube", "url": "https://www.youtube.com/", "iconUrl": "mock/images/icons/youtube.svg" }
+    ],
+    "contactItems": [
+      { "icon": { "url": "mock/images/icons/telefono-footer.svg", "alt": "Teléfono" }, "value": "+593 96 746 0127", "url": "tel:+593967460127" },
+      { "icon": { "url": "mock/images/icons/reloj-footer.svg", "alt": "Horario" }, "value": "9:00 – 20:30" },
+      { "icon": { "url": "mock/images/icons/ubicacion-footer.svg", "alt": "Dirección" }, "value": "Azuay 12606 y Bernardo Valdivieso, Loja" }
+    ],
+    "gallery": [
+      { "url": null, "alt": "Galería 1" },
+      { "url": null, "alt": "Galería 2" }
+    ],
+    "copyright": "© 2026 PuntoPymes. Todos los derechos reservados.",
+    "legalLinks": [
+      { "label": "Términos y condiciones", "url": "#" },
+      { "label": "Políticas de privacidad", "url": "#" }
+    ]
+  }
+}
