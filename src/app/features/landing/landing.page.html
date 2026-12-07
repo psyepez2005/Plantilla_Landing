@@ -1,0 +1,115 @@
+@let c = config();
+@let s = c.sections;
+
+<!-- TEMPORAL: los <app-variant-switcher> de este archivo se eliminan cuando el SetPanel configure el layout -->
+<div class="relative">
+  <app-navbar [company]="c.company" [items]="c.header.navItems" [ui]="c.ui" />
+
+  <main>
+    @if (s.hero.enabled) {
+      <div class="relative">
+        <app-hero-section [data]="s.hero.data" [layout]="layout('hero')" [anchorId]="s.hero.anchorId" [ui]="c.ui" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="hero" [current]="layout('hero')" />
+        }
+      </div>
+    }
+
+    @if (s.clients.enabled) {
+      <div class="relative">
+        <app-clients-section [data]="s.clients.data" [layout]="layout('clients')" [anchorId]="s.clients.anchorId" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="clients" [current]="layout('clients')" />
+        }
+      </div>
+    }
+
+    @if (s.services.enabled) {
+      <div class="relative">
+        <app-services-section
+          [data]="s.services.data"
+          [layout]="layout('services')"
+          [anchorId]="s.services.anchorId"
+          [ui]="c.ui"
+        />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="services" [current]="layout('services')" />
+        }
+      </div>
+    }
+
+    @if (s.successCases.enabled) {
+      <div class="relative">
+        <app-success-cases-section
+          [data]="s.successCases.data"
+          [layout]="layout('successCases')"
+          [anchorId]="s.successCases.anchorId"
+        />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="successCases" [current]="layout('successCases')" />
+        }
+      </div>
+    }
+
+    @if (s.cta.enabled) {
+      <div class="relative">
+        <app-cta-section [data]="s.cta.data" [layout]="layout('cta')" [anchorId]="s.cta.anchorId" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="cta" [current]="layout('cta')" />
+        }
+      </div>
+    }
+
+    @if (s.about.enabled) {
+      <div class="relative">
+        <app-about-section [data]="s.about.data" [layout]="layout('about')" [anchorId]="s.about.anchorId" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="about" [current]="layout('about')" />
+        }
+      </div>
+    }
+
+    @if (s.stats.enabled) {
+      <div class="relative">
+        <app-stats-section [data]="s.stats.data" [layout]="layout('stats')" [anchorId]="s.stats.anchorId" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="stats" [current]="layout('stats')" />
+        }
+      </div>
+    }
+
+    @if (s.team.enabled) {
+      <div class="relative">
+        <app-team-section [data]="s.team.data" [layout]="layout('team')" [anchorId]="s.team.anchorId" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="team" [current]="layout('team')" />
+        }
+      </div>
+    }
+
+    @if (s.testimonials.enabled) {
+      <div class="relative">
+        <app-testimonials-section
+          [data]="s.testimonials.data"
+          [layout]="layout('testimonials')"
+          [anchorId]="s.testimonials.anchorId"
+          [ui]="c.ui"
+        />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="testimonials" [current]="layout('testimonials')" />
+        }
+      </div>
+    }
+
+    @if (s.contact.enabled) {
+      <div class="relative">
+        <app-contact-section [data]="s.contact.data" [layout]="layout('contact')" [anchorId]="s.contact.anchorId" />
+        @if (showVariantSwitcher) {
+          <app-variant-switcher section="contact" [current]="layout('contact')" />
+        }
+      </div>
+    }
+  </main>
+
+  <app-footer [footer]="c.footer" />
+</div>

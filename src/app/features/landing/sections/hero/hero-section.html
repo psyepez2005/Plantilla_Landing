@@ -1,0 +1,148 @@
+@let slides = data().slides;
+@let current = carousel.index();
+@let multiple = slides.length > 1;
+
+<section
+  [id]="anchorId()"
+  class="relative overflow-hidden"
+  [class]="layout() === 'v1' ? 'h-[720px] bg-surface-dark md:h-[780px]' : 'bg-surface'"
+  aria-roledescription="carousel"
+  [attr.aria-label]="ui().carousel"
+  (mouseenter)="carousel.pause()"
+  (mouseleave)="carousel.resume()"
+  (focusin)="carousel.pause()"
+  (focusout)="carousel.resume()"
+  (keydown.arrowleft)="carousel.previous()"
+  (keydown.arrowright)="carousel.next()"
+>
+  @switch (layout()) {
+    @case ('v1') {
+      <div class="relative h-full" [attr.aria-live]="carousel.autoplaying() ? 'off' : 'polite'">
+        @for (slide of slides; track $index) {
+          @let active = $index === current;
+          <div
+            class="absolute inset-0 transition-opacity duration-700"
+            [class]="active ? 'opacity-100' : 'pointer-events-none opacity-0'"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="$index + 1 + ' / ' + slides.length"
+            [attr.aria-hidden]="!active"
+            [attr.inert]="active ? null : ''"
+          >
+            <app-image
+              class="absolute inset-0"
+              [src]="slide.background.url"
+              [alt]="slide.background.alt"
+              [eager]="$first"
+              placeholderClass="bg-surface-dark text-secondary"
+              [showPlaceholderIcon]="false"
+            />
+            <div
+              class="absolute inset-0 bg-linear-to-b from-overlay-start/75 via-overlay-middle/85 via-72% to-overlay-end/95"
+              aria-hidden="true"
+            ></div>
+            <div class="container-lp relative pt-[200px] md:pt-[230px]">
+              <div class="flex max-w-[700px] flex-col gap-6 md:gap-8">
+                @if ($first) {
+                  <h1 class="font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
+                    {{ slide.title }}
+                  </h1>
+                } @else {
+                  <h2 class="font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
+                    {{ slide.title }}
+                  </h2>
+                }
+                <p class="text-base leading-[26px] font-semibold text-on-dark/88 md:text-lg md:leading-[30px]">
+                  {{ slide.subtitle }}
+                </p>
+                @if (slide.buttons.length) {
+                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                    @for (button of slide.buttons; track $index) {
+                      <app-button [label]="button.label" [href]="button.url" [variant]="buttonVariant(button)" />
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+    @case ('v2') {
+      <div class="relative h-[320px] bg-surface-dark md:h-[380px]">
+        @for (slide of slides; track $index) {
+          <app-image
+            class="absolute inset-0 transition-opacity duration-700"
+            [class]="$index === current ? 'opacity-100' : 'opacity-0'"
+            [src]="slide.background.url"
+            [alt]="$index === current ? slide.background.alt : ''"
+            [eager]="$first"
+            placeholderClass="bg-surface-dark text-secondary"
+            [showPlaceholderIcon]="false"
+          />
+        }
+        <div
+          class="absolute inset-0 bg-linear-to-b from-overlay-start/75 via-overlay-middle/85 via-72% to-overlay-end/95"
+          aria-hidden="true"
+        ></div>
+      </div>
+      <div class="container-lp grid pt-10 pb-14 md:pt-[61px] md:pb-16" [attr.aria-live]="carousel.autoplaying() ? 'off' : 'polite'">
+        @for (slide of slides; track $index) {
+          @let active = $index === current;
+          <div
+            class="col-start-1 row-start-1 flex flex-col gap-6 transition-opacity duration-700"
+            [class]="active ? 'opacity-100' : 'pointer-events-none opacity-0'"
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="$index + 1 + ' / ' + slides.length"
+            [attr.aria-hidden]="!active"
+            [attr.inert]="active ? null : ''"
+          >
+            @if ($first) {
+              <h1 class="font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
+                {{ slide.title }}
+              </h1>
+            } @else {
+              <h2 class="font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
+                {{ slide.title }}
+              </h2>
+            }
+            <p class="text-base leading-[26px] text-body/80 md:text-lg md:leading-[30px]">{{ slide.subtitle }}</p>
+            @if (slide.buttons.length) {
+              <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                @for (button of slide.buttons; track $index) {
+                  <app-button [label]="button.label" [href]="button.url" [variant]="buttonVariant(button)" />
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+
+  @if (multiple) {
+    <button
+      type="button"
+      class="absolute z-10 flex size-11 items-center justify-center rounded-sm bg-surface text-primary shadow-sm transition-colors hover:bg-surface-alt"
+      [class]="
+        layout() === 'v1'
+          ? 'right-[76px] bottom-8 md:top-[361px] md:right-auto md:bottom-auto md:left-5'
+          : 'top-[138px] left-5 md:top-[161px]'
+      "
+      [attr.aria-label]="ui().previous"
+      (click)="carousel.previous()"
+    >
+      <app-icon name="chevron-left" [size]="22" />
+    </button>
+    <button
+      type="button"
+      class="absolute z-10 flex size-11 items-center justify-center rounded-sm bg-surface text-primary shadow-sm transition-colors hover:bg-surface-alt"
+      [class]="layout() === 'v1' ? 'right-5 bottom-8 md:top-[361px] md:bottom-auto' : 'top-[138px] right-5 md:top-[161px]'"
+      [attr.aria-label]="ui().next"
+      (click)="carousel.next()"
+    >
+      <app-icon name="chevron-right" [size]="22" />
+    </button>
+  }
+</section>

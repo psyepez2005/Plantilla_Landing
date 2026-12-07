@@ -1,0 +1,86 @@
+@let titleId = anchorId() + '-title';
+@let cases = data().cases;
+
+<section [id]="anchorId()" class="bg-surface-alt py-14 md:py-20" [attr.aria-labelledby]="titleId">
+  <div class="container-lp flex flex-col gap-8 md:gap-12">
+    <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
+
+    @switch (layout()) {
+      @case ('v1') {
+        <!-- v1 · Bento asimétrico -->
+        <ul
+          class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
+        >
+          @for (item of cases; track $index) {
+            <li class="flex w-[82%] shrink-0 snap-start flex-col rounded-lg border border-line bg-surface sm:w-[46%] md:w-auto">
+              <app-image class="h-[200px] w-full rounded-t-lg md:h-[260px] lg:h-[314px]" [src]="item.image.url" [alt]="item.image.alt" />
+              <div class="flex flex-col gap-1 px-6 py-5">
+                <h3 class="text-lg leading-[26px] font-semibold text-ink uppercase">{{ item.title }}</h3>
+                <p class="text-sm leading-[22px] text-body">{{ item.description }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+
+      @case ('v2') {
+        <!-- v2 · Editorial abierto -->
+        <ul class="flex flex-col gap-4">
+          @for (item of cases; track $index) {
+            <li
+              class="flex flex-col gap-4 rounded-lg border border-line bg-surface p-5 md:flex-row md:items-center md:gap-7 md:px-8 md:py-5"
+            >
+              <div class="flex flex-col gap-2 md:w-[200px] md:shrink-0 lg:w-[254px]">
+                <p class="text-base leading-[26px] text-accent">{{ number($index) }}</p>
+                <h3 class="text-xl leading-8 font-semibold text-ink md:text-2xl">{{ item.title }}</h3>
+              </div>
+              <p class="flex-1 text-base leading-[26px] text-ink">{{ item.description }}</p>
+              <app-image class="h-[160px] w-full shrink-0 rounded-md md:h-32 md:w-[200px]" [src]="item.image.url" [alt]="item.image.alt" />
+            </li>
+          }
+        </ul>
+      }
+
+      @case ('v3') {
+        <!-- v3 · Spotlight interactivo -->
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
+          <ul class="flex flex-col gap-3 lg:w-[564px] lg:shrink-0 lg:gap-5">
+            @for (item of cases; track $index) {
+              @let isActive = $index === spotlight.index();
+              <li>
+                <button
+                  type="button"
+                  class="w-full text-left transition-colors"
+                  [class]="
+                    isActive
+                      ? 'rounded-r-lg border-l-4 border-primary bg-surface px-6 py-4 md:px-8'
+                      : 'border-l-4 border-transparent px-6 py-1 hover:text-primary md:px-8'
+                  "
+                  [attr.aria-expanded]="isActive"
+                  (click)="spotlight.go($index)"
+                >
+                  <span class="block text-xl leading-8 text-ink md:text-2xl">
+                    <span class="text-accent">{{ number($index) }}</span>
+                    <span class="ml-3 font-medium">{{ item.title }}</span>
+                  </span>
+                  @if (isActive) {
+                    <span class="mt-4 block text-base leading-[26px] text-ink md:mt-5 md:text-lg md:leading-[30px]">
+                      {{ item.description }}
+                    </span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+          @if (active(); as item) {
+            <app-image
+              class="h-[240px] w-full rounded-lg md:h-[400px] lg:flex-1"
+              [src]="item.image.url"
+              [alt]="item.image.alt"
+            />
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

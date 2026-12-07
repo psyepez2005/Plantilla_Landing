@@ -1,0 +1,99 @@
+@let titleId = anchorId() + '-title';
+@let items = data().items;
+@let liveMode = carousel.autoplaying() ? 'off' : 'polite';
+
+<section
+  [id]="anchorId()"
+  class="bg-surface-alt py-14 md:py-24"
+  [attr.aria-labelledby]="titleId"
+  (mouseenter)="carousel.pause()"
+  (mouseleave)="carousel.resume()"
+  (focusin)="carousel.pause()"
+  (focusout)="carousel.resume()"
+>
+  <div class="container-lp flex flex-col gap-8 md:gap-12">
+    <app-section-title mode="lined" [title]="data().title" [headingId]="titleId" />
+
+    <div
+      class="flex flex-col gap-8 md:gap-12"
+      aria-roledescription="carousel"
+      [attr.aria-label]="data().title"
+      (keydown.arrowleft)="carousel.previous()"
+      (keydown.arrowright)="carousel.next()"
+    >
+      @switch (layout()) {
+        @case ('v1') {
+          @if (current(); as item) {
+            <figure
+              class="flex flex-col items-center gap-6 rounded-lg bg-surface px-6 pt-10 pb-8 text-center shadow-[0_12px_32px_rgba(0,0,0,0.08)] md:px-20 md:pt-14 md:pb-12"
+              role="group"
+              aria-roledescription="slide"
+              [attr.aria-label]="carousel.index() + 1 + ' / ' + items.length"
+              [attr.aria-live]="liveMode"
+            >
+              <app-image
+                class="size-24 rounded-full border-6 border-on-dark/20"
+                [src]="item.photo.url"
+                [alt]="item.photo.alt"
+              />
+              <app-icon name="quote" [size]="32" class="text-primary" />
+              <blockquote class="max-w-[800px] text-base leading-[26px] text-ink md:text-lg md:leading-[30px]">
+                {{ item.quote }}
+              </blockquote>
+              <figcaption class="flex flex-col items-center gap-6">
+                <span class="text-lg leading-[26px] font-semibold text-ink uppercase">{{ item.author }}</span>
+                <span class="text-sm leading-[22px] text-muted uppercase">{{ byline(item) }}</span>
+              </figcaption>
+              <ng-container *ngTemplateOutlet="dots" />
+            </figure>
+          }
+        }
+        @case ('v2') {
+          <div class="grid gap-6 md:grid-cols-2 md:gap-10" [attr.aria-live]="liveMode">
+            @for (item of pair(); track $index) {
+              <figure
+                class="flex flex-col justify-between gap-5 rounded-lg bg-surface p-6"
+                [class]="$index > 0 ? 'max-md:hidden' : ''"
+                role="group"
+                aria-roledescription="slide"
+              >
+                <blockquote class="text-base leading-[26px] text-ink md:text-lg md:leading-[30px]">
+                  “{{ item.quote }}”
+                </blockquote>
+                <figcaption class="flex items-center gap-4">
+                  <app-image class="size-16 shrink-0 rounded-full" [src]="item.photo.url" [alt]="item.photo.alt" />
+                  <span class="flex flex-col gap-0.5">
+                    <span class="text-lg leading-[26px] font-semibold text-ink uppercase">{{ item.author }}</span>
+                    <span class="text-sm leading-[22px] text-accent uppercase">{{ byline(item) }}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            }
+          </div>
+          <ng-container *ngTemplateOutlet="dots" />
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<ng-template #dots>
+  @if (items.length > 1) {
+    <div class="flex justify-center gap-0.5">
+      @for (item of items; track $index) {
+        <button
+          type="button"
+          class="group flex size-6 items-center justify-center"
+          [attr.aria-label]="ui().goToSlide + ' ' + ($index + 1)"
+          [attr.aria-current]="$index === carousel.index() ? 'true' : null"
+          (click)="carousel.go($index)"
+        >
+          <span
+            class="size-2.5 rounded-full transition-colors"
+            [class]="$index === carousel.index() ? 'bg-primary' : 'bg-line group-hover:bg-secondary'"
+          ></span>
+        </button>
+      }
+    </div>
+  }
+</ng-template>

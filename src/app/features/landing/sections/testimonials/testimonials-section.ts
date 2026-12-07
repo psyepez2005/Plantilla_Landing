@@ -1,0 +1,47 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { SectionLayout, Testimonial, TestimonialsData, UiLabels } from '../../../../core/models/landing-config.model';
+import { AppImage } from '../../../../shared/ui/app-image/app-image';
+import { CarouselController } from '../../../../shared/ui/carousel/carousel-controller';
+import { Icon } from '../../../../shared/ui/icon/icon';
+import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
+
+/**
+ * Testimonios (carrusel con puntos de paginación).
+ * v1: carta amplia (un testimonio centrado).
+ * v2: lista horizontal (dos testimonios visibles desde md).
+ */
+@Component({
+  selector: 'app-testimonials-section',
+  imports: [AppImage, Icon, NgTemplateOutlet, SectionTitle],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './testimonials-section.html',
+  host: { class: 'block' },
+})
+export class TestimonialsSection {
+  readonly data = input.required<TestimonialsData>();
+  readonly layout = input.required<SectionLayout<'testimonials'>>();
+  readonly anchorId = input.required<string>();
+  readonly ui = input.required<UiLabels>();
+
+  protected readonly carousel = new CarouselController(
+    () => this.data().items.length,
+    () => this.data().autoplayMs,
+  );
+
+  protected readonly current = computed(() => this.data().items[this.carousel.index()]);
+
+  /** En v2 se ven el testimonio activo y el siguiente (el segundo solo desde md). */
+  protected readonly pair = computed<Testimonial[]>(() => {
+    const items = this.data().items;
+    const index = this.carousel.index();
+    if (items.length < 2) {
+      return items;
+    }
+    return [items[index], items[(index + 1) % items.length]];
+  });
+
+  protected byline(item: Testimonial): string {
+    return [item.role, item.company].filter(Boolean).join(' - ');
+  }
+}
