@@ -7,8 +7,8 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
 const SECONDS_PER_LOGO = 3;
 
 /**
- * Clientes. Única variante (v1): marquesina infinita de logos en escala de grises.
- * Los tres estados del component set de Figma son fotogramas de esa animación.
+ * Clientes. Tiene una sola variante: una fila de logos en gris que se mueve sin parar.
+ * Las tres versiones que hay en Figma son momentos de ese movimiento.
  */
 @Component({
   selector: 'app-clients-section',
@@ -59,7 +59,7 @@ export class ClientsSection {
   readonly layout = input.required<SectionLayout<'clients'>>();
   readonly anchorId = input.required<string>();
 
-  /** La lista se duplica para que la animación sea continua. */
+  /** La lista se repite dos veces para que el movimiento no se corte. */
   protected readonly copies = [0, 1] as const;
   protected readonly duration = computed(() => Math.max(this.data().companies.length, 1) * SECONDS_PER_LOGO);
 }

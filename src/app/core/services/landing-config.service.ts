@@ -5,8 +5,8 @@ import { LandingConfig } from '../models/landing-config.model';
 import { mapLandingConfig } from './landing-config.mapper';
 
 /**
- * Único punto de carga de la configuración.
- * Para integrar el backend solo cambia `environment.landingConfigUrl` (y, si hace falta, el mapper).
+ * Único lugar donde se carga la configuración.
+ * Para usar el backend basta con cambiar la dirección en environment.ts. Si hace falta, se adapta también el mapper.
  */
 @Injectable({ providedIn: 'root' })
 export class LandingConfigService {

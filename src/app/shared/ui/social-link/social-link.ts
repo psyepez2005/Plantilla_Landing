@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SocialLink as SocialLinkData } from '../../../core/models/landing-config.model';
 import { AppImage } from '../app-image/app-image';
 
-/** Componente `Red social` de Figma: círculo de 44px con borde y el ícono de la red. */
+/** Enlace a una red social: círculo con borde y el ícono de la red. */
 @Component({
   selector: 'app-social-link',
   imports: [AppImage],

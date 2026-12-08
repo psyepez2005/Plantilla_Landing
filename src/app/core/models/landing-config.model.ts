@@ -1,9 +1,9 @@
 /**
- * Contrato de configuración de la landing.
- * Documentado en docs/contrato-configuracion.md. Cualquier cambio aquí debe reflejarse allí.
+ * Forma que debe tener la configuración de la landing.
+ * Está explicada en docs/contrato-configuracion.md. Si cambias algo aquí, actualiza también ese documento.
  */
 
-/** Variantes disponibles por sección. Es la única fuente de verdad del catálogo de layouts. */
+/** Variantes que tiene cada sección. Es la única lista de variantes del proyecto. */
 export const SECTION_LAYOUTS = {
   hero: ['v1', 'v2'],
   clients: ['v1'],
@@ -21,7 +21,7 @@ export type SectionKey = keyof typeof SECTION_LAYOUTS;
 export type SectionLayout<K extends SectionKey> = (typeof SECTION_LAYOUTS)[K][number];
 export type AnyLayout = SectionLayout<SectionKey>;
 
-/** Imagen o ícono servido por URL. `url: null` muestra el placeholder. */
+/** Imagen o ícono que se carga desde un enlace. Si no hay enlace se muestra un recuadro gris. */
 export interface ImageAsset {
   url: string | null;
   alt: string;
@@ -36,9 +36,9 @@ export interface LinkButton {
 }
 
 export interface FontDefinition {
-  /** Valor CSS de `font-family`, p. ej. `'Montserrat', sans-serif`. */
+  /** Nombre de la fuente, por ejemplo 'Montserrat', sans-serif. */
   family: string;
-  /** Hoja de estilos opcional (p. ej. Google Fonts) para cargar la fuente. */
+  /** Enlace opcional para descargar la fuente, por ejemplo desde Google Fonts. */
   url?: string;
 }
 
@@ -83,14 +83,14 @@ export interface ThemeConfig {
 
 export interface CompanyConfig {
   name: string;
-  /** Logo horizontal para fondos claros (header). */
+  /** Logo para fondos claros, se usa en el menú superior. */
   logo: ImageAsset;
   slogan: string;
 }
 
 export interface NavItem {
   label: string;
-  /** Id de la sección destino (sin `#`). */
+  /** Nombre de la sección a la que lleva, sin el símbolo #. */
   target: string;
 }
 
@@ -98,7 +98,7 @@ export interface HeaderConfig {
   navItems: NavItem[];
 }
 
-/** Textos de interfaz (accesibilidad y estados) que no forman parte del diseño visible. */
+/** Textos de apoyo que no se ven en el diseño, como los que leen los lectores de pantalla. */
 export interface UiLabels {
   openMenu: string;
   closeMenu: string;
@@ -113,7 +113,7 @@ export interface UiLabels {
 export interface SectionConfig<K extends SectionKey, D> {
   enabled: boolean;
   layout: SectionLayout<K>;
-  /** Id del ancla HTML de la sección (destino de los ítems del navbar). */
+  /** Nombre de la sección, usado por los enlaces del menú para llegar a ella. */
   anchorId: string;
   data: D;
 }
@@ -127,7 +127,7 @@ export interface HeroSlide {
 
 export interface HeroData {
   slides: HeroSlide[];
-  /** Milisegundos entre slides. Sin valor (o 0) no hay autoplay. */
+  /** Tiempo entre una imagen y la siguiente, en milisegundos. Si está vacío o es 0, no avanza solo. */
   autoplayMs?: number;
 }
 
@@ -170,7 +170,7 @@ export interface CtaData {
   title: string;
   subtitle: string;
   buttons: LinkButton[];
-  /** Imagen de fondo opcional. Sin valor se usan los colores del tema. */
+  /** Imagen de fondo opcional. Si no hay, se usan los colores del tema. */
   background?: ImageAsset;
 }
 
@@ -181,7 +181,7 @@ export interface TextBlock {
 
 export interface AboutData extends SectionHeading {
   description: string;
-  /** Título de la tarjeta que muestra la descripción en la variante de tres columnas. */
+  /** Título de la tarjeta con la descripción en la variante de tres columnas. */
   descriptionLabel: string;
   textBlocks: TextBlock[];
 }
@@ -229,10 +229,10 @@ export interface TestimonialsData {
 
 export interface ContactItem {
   icon: ImageAsset;
-  /** Etiqueta en negrita. Opcional: sin ella solo se muestra el valor. */
+  /** Texto en negrita opcional. Si no hay, solo se muestra el dato. */
   label?: string;
   value: string;
-  /** Enlace opcional (`tel:`, `mailto:`, `https://wa.me/...`). */
+  /** Enlace opcional, por ejemplo a un teléfono, un correo o WhatsApp. */
   url?: string;
 }
 

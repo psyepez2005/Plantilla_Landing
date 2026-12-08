@@ -6,9 +6,9 @@ import { CarouselController } from '../../../../shared/ui/carousel/carousel-cont
 import { Icon } from '../../../../shared/ui/icon/icon';
 
 /**
- * Hero con carrusel real.
- * v1: banner completo (foto a pantalla completa, texto a la izquierda).
- * v2: banner con texto abajo (foto arriba, texto sobre fondo claro).
+ * Portada con imágenes que van cambiando.
+ * v1: foto a pantalla completa con el texto a la izquierda.
+ * v2: foto arriba y texto abajo sobre fondo claro.
  */
 @Component({
   selector: 'app-hero-section',

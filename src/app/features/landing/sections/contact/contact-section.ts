@@ -4,7 +4,7 @@ import { ContactItem } from '../../../../shared/ui/contact-item/contact-item';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 import { ContactMap } from './contact-map';
 
-/** Contacto. Única variante (v1): datos de contacto a la izquierda y mapa a la derecha. */
+/** Contacto. Tiene una sola variante: datos a la izquierda y mapa a la derecha. */
 @Component({
   selector: 'app-contact-section',
   imports: [ContactItem, ContactMap, SectionTitle],

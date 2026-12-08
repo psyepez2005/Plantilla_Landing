@@ -3,9 +3,9 @@ import { SectionLayout, StatsData } from '../../../../core/models/landing-config
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 
 /**
- * Cifras (KPIs de "Sobre nosotros").
- * v1: fila con separadores (número + ícono al lado).
- * v2: tarjetas verticales (número, ícono y etiqueta centrados).
+ * Cifras de la empresa.
+ * v1: una fila con líneas separadoras, número e ícono al lado.
+ * v2: tarjetas con número, ícono y texto centrados.
  * v3: tarjetas con ícono arriba, alineadas a la izquierda.
  */
 @Component({

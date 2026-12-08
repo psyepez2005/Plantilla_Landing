@@ -12,8 +12,8 @@ export type IconName =
   | 'map-pin';
 
 /**
- * Íconos fijos de interfaz (SVG locales del set `Icono/*` de Figma). Toman el color de `currentColor`.
- * Los íconos de contenido (redes, datos de contacto, cifras) vienen como URL desde la configuración.
+ * Íconos fijos del diseño, como flechas y menú. Toman el color del texto que los rodea.
+ * Los demás íconos, como los de redes, contacto y cifras, vienen de la configuración.
  */
 @Component({
   selector: 'app-icon',

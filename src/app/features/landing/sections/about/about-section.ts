@@ -4,11 +4,11 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
 import { TextBlockCard } from './text-block-card';
 
 /**
- * Sobre nosotros (bloques de texto).
- * v1: encabezado centrado + tarjetas lado a lado.
- * v2: editorial asimétrico (encabezado a la izquierda, tarjetas apiladas a la derecha).
- * v3: tres columnas (la descripción pasa a ser la primera tarjeta).
- * v4: asimétrico invertido (tarjetas a la izquierda, encabezado a la derecha).
+ * Sobre nosotros.
+ * v1: título centrado y tarjetas una al lado de otra.
+ * v2: título a la izquierda y tarjetas una debajo de otra a la derecha.
+ * v3: tres columnas, la descripción es la primera tarjeta.
+ * v4: tarjetas a la izquierda y título a la derecha.
  */
 @Component({
   selector: 'app-about-section',
@@ -79,7 +79,7 @@ export class AboutSection {
   readonly layout = input.required<SectionLayout<'about'>>();
   readonly anchorId = input.required<string>();
 
-  /** En v3 la descripción se muestra como una tarjeta más, antes de los bloques. */
+  /** En v3 la descripción se muestra como la primera tarjeta. */
   protected readonly threeColumns = computed<TextBlock[]>(() => [
     { title: this.data().descriptionLabel, text: this.data().description },
     ...this.data().textBlocks,

@@ -6,8 +6,8 @@ import { LandingConfigService } from './landing-config.service';
 const FONT_LINK_ATTR = 'data-landing-font';
 
 /**
- * Publica `config.theme` como variables CSS en `:root`.
- * `src/styles.css` las expone a Tailwind con `@theme`, de modo que las plantillas solo usan tokens.
+ * Aplica a toda la página los colores, fuentes y bordes que vienen en la configuración.
+ * styles.css los conecta con Tailwind, así las plantillas no llevan colores fijos.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {

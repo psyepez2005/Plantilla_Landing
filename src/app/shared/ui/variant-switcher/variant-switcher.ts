@@ -4,8 +4,8 @@ import { AnyLayout, SECTION_LAYOUTS, SectionKey } from '../../../core/models/lan
 import { VariantStateService } from '../../../core/services/variant-state.service';
 
 /**
- * Botón temporal de la maqueta para alternar la variante de una sección.
- * Estilo propio (no usa el tema) para que siempre contraste. Solo se muestra si la sección tiene más de una variante.
+ * Botón temporal para cambiar la variante de una sección.
+ * Tiene colores propios para que siempre se vea. Solo aparece si la sección tiene más de una variante.
  */
 @Component({
   selector: 'app-variant-switcher',
@@ -30,7 +30,7 @@ import { VariantStateService } from '../../../core/services/variant-state.servic
 export class VariantSwitcher {
   readonly section = input.required<SectionKey>();
   readonly current = input.required<AnyLayout>();
-  /** En el hero se baja para no tapar el navbar flotante. */
+  /** En la portada se baja un poco para no tapar el menú. */
   readonly belowNavbar = input<boolean>(false);
 
   protected readonly state = inject(VariantStateService);

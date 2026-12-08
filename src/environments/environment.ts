@@ -1,7 +1,7 @@
 export const environment = {
-  /** Origen de la configuración. Para integrar el backend, reemplazar por la URL del endpoint. */
+  /** Dirección de donde se carga la configuración. Cuando exista el backend, se pone aquí su dirección. */
   landingConfigUrl: 'mock/landing-config.json',
-  /** Mensajes previos a tener la configuración (no pueden venir de ella). */
+  /** Mensajes que se muestran antes de cargar la configuración, por eso no pueden venir de ella. */
   bootMessages: {
     loading: 'Cargando…',
     error: 'No se pudo cargar el contenido de la página.',

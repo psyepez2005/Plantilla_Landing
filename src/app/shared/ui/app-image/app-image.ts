@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { Icon } from '../icon/icon';
 
 /**
- * Imagen servida por URL. Si falta la URL o falla la carga muestra un placeholder neutro.
- * El tamaño lo define quien la usa con clases en el host (`class="block h-60 w-full"`).
+ * Imagen que se carga desde un enlace. Si no hay enlace o no carga, muestra un recuadro gris.
+ * El tamaño se define con clases donde se usa la imagen.
  */
 @Component({
   selector: 'app-image',

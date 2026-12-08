@@ -15,8 +15,8 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { Icon } from '../../../../shared/ui/icon/icon';
 
 /**
- * Navbar de estructura fija (tarjeta blanca flotante sobre el hero). Logo e ítems vienen de la configuración.
- * Navega por anclas, marca la sección visible y colapsa a menú en pantallas chicas.
+ * Menú superior: tarjeta blanca sobre la portada. El logo y los enlaces vienen de la configuración.
+ * Lleva a cada sección, resalta la que se está viendo y se abre con un botón.
  */
 @Component({
   selector: 'app-navbar',
@@ -112,7 +112,7 @@ export class Navbar {
   private observer: IntersectionObserver | null = null;
 
   constructor() {
-    // Scroll spy: marca como activo el ítem cuya sección cruza la franja central de la pantalla.
+    // Resalta el enlace de la sección que está en el centro de la pantalla.
     afterRenderEffect(() => {
       const targets = this.items().map((item) => item.target);
       this.observer?.disconnect();

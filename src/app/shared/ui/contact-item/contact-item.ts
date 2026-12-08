@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ContactItem as ContactItemData } from '../../../core/models/landing-config.model';
 import { AppImage } from '../app-image/app-image';
 
-/** Componente `Dato de contacto` de Figma: ícono de 24px + etiqueta en negrita + valor. */
+/** Dato de contacto del diseño: ícono, texto en negrita y el dato. */
 @Component({
   selector: 'app-contact-item',
   imports: [AppImage],

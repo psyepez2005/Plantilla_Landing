@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TextBlock } from '../../../../core/models/landing-config.model';
 
-/** Tarjeta gris de "Sobre nosotros": título en mayúsculas con línea + párrafo. */
+/** Tarjeta gris de Sobre nosotros: título en mayúsculas con una línea y un párrafo. */
 @Component({
   selector: 'app-text-block-card',
   changeDetection: ChangeDetectionStrategy.OnPush,

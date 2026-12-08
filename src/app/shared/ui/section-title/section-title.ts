@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * Títulos de sección del diseño:
- * - `eyebrow`: eyebrow en mayúsculas + H2 (Servicios, Casos, Equipo, Sobre nosotros, Contacto).
- * - `lined`: título en mayúsculas entre dos líneas (Clientes, Testimonios).
+ * Títulos de las secciones. Hay dos estilos:
+ * - eyebrow: texto pequeño en mayúsculas sobre el título. Se usa en Servicios, Casos, Equipo, Sobre nosotros y Contacto.
+ * - lined: título en mayúsculas entre dos líneas. Se usa en Clientes y Testimonios.
  */
 @Component({
   selector: 'app-section-title',
@@ -32,7 +32,7 @@ export class SectionTitle {
   readonly title = input.required<string>();
   readonly eyebrow = input<string>('');
   readonly mode = input<'eyebrow' | 'lined'>('eyebrow');
-  /** `center-md`: alineado a la izquierda en móvil y centrado desde md. */
+  /** center-md: a la izquierda en celular y centrado en pantallas más grandes. */
   readonly align = input<'start' | 'center' | 'center-md'>('start');
   readonly headingId = input<string | null>(null);
 

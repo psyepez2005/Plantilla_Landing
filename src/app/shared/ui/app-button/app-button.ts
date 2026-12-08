@@ -8,7 +8,7 @@ const VARIANT_CLASSES: Record<AppButtonVariant, string> = {
   'outline-dark': 'border-ink text-ink hover:bg-ink/5',
 };
 
-/** Botón del set `Botón` de Figma (Primario, Contorno, Contorno claro). Se renderiza como enlace. */
+/** Botón del diseño en sus tres estilos: relleno, con borde y con borde claro. Funciona como enlace. */
 @Component({
   selector: 'app-button',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -7,9 +7,9 @@ import { Icon } from '../../../../shared/ui/icon/icon';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 
 /**
- * Testimonios (carrusel con puntos de paginación).
- * v1: carta amplia (un testimonio centrado).
- * v2: lista horizontal (dos testimonios visibles desde md).
+ * Testimonios que van cambiando, con puntos para elegir cuál ver.
+ * v1: un testimonio grande y centrado.
+ * v2: dos testimonios lado a lado en pantallas medianas o más grandes.
  */
 @Component({
   selector: 'app-testimonials-section',
@@ -31,7 +31,7 @@ export class TestimonialsSection {
 
   protected readonly current = computed(() => this.data().items[this.carousel.index()]);
 
-  /** En v2 se ven el testimonio activo y el siguiente (el segundo solo desde md). */
+  /** En v2 se ven el testimonio actual y el siguiente. En celular solo el actual. */
   protected readonly pair = computed<Testimonial[]>(() => {
     const items = this.data().items;
     const index = this.carousel.index();

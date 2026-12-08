@@ -4,9 +4,9 @@ import { AppButton, AppButtonVariant } from '../../../../shared/ui/app-button/ap
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 
 /**
- * CTA.
- * v1: banner grande (banda en color primario oscuro, texto centrado).
- * v2: banner pequeño (tarjeta oscura redondeada con el botón a la derecha).
+ * Llamado a la acción.
+ * v1: banner grande de color oscuro con el texto centrado.
+ * v2: banner pequeño, una tarjeta oscura con el botón a la derecha.
  */
 @Component({
   selector: 'app-cta-section',
@@ -77,7 +77,7 @@ export class CtaSection {
   readonly layout = input.required<SectionLayout<'cta'>>();
   readonly anchorId = input.required<string>();
 
-  /** En el banner grande el botón principal va en contorno claro (diseño), en el pequeño es primario. */
+  /** En el banner grande el botón principal va con borde claro y en el pequeño va relleno, como en el diseño. */
   protected variant(button: LinkButton): AppButtonVariant {
     if (this.layout() === 'v1') {
       return 'outline-light';

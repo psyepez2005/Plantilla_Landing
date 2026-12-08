@@ -6,9 +6,9 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
 
 /**
  * Casos de éxito.
- * v1: Bento asimétrico (tarjetas con imagen arriba).
- * v2: Editorial abierto (filas con número, descripción e imagen pequeña).
- * v3: Spotlight interactivo (lista numerada + imagen del caso activo).
+ * v1: tarjetas con la imagen arriba.
+ * v2: filas con número, descripción e imagen pequeña.
+ * v3: lista numerada que muestra la imagen del caso elegido.
  */
 @Component({
   selector: 'app-success-cases-section',

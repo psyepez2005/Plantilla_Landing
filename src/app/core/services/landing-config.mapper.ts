@@ -1,8 +1,8 @@
 import { LandingConfig } from '../models/landing-config.model';
 
 /**
- * Convierte la respuesta cruda del origen de datos en `LandingConfig`.
- * El mock ya tiene la forma del contrato; si el backend responde con otra forma, la traducción va aquí.
+ * Convierte los datos recibidos al formato que usa la landing.
+ * El archivo de prueba ya viene en ese formato. Si el backend envía otro formato, se adapta aquí.
  */
 export function mapLandingConfig(raw: unknown): LandingConfig {
   if (!isRecord(raw) || !isRecord(raw['theme']) || !isRecord(raw['sections'])) {

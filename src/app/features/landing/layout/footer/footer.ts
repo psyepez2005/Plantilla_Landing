@@ -4,7 +4,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { ContactItem } from '../../../../shared/ui/contact-item/contact-item';
 import { SocialLink } from '../../../../shared/ui/social-link/social-link';
 
-/** Footer de estructura fija: marca, redes y datos de contacto, galería y franja de derechos. */
+/** Pie de página: logo, redes, datos de contacto, galería y derechos reservados. */
 @Component({
   selector: 'app-footer',
   imports: [AppImage, ContactItem, SocialLink],

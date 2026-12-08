@@ -2,9 +2,9 @@ import { DOCUMENT } from '@angular/common';
 import { computed, effect, inject, signal } from '@angular/core';
 
 /**
- * Estado de un carrusel o selector: índice activo, navegación cíclica y autoplay opcional.
- * El autoplay se pausa con hover/foco y no corre si el usuario pide `prefers-reduced-motion`.
- * Debe crearse en un contexto de inyección (inicializador de campo de un componente).
+ * Controla qué elemento se muestra en un carrusel, cómo se pasa al siguiente o al anterior y si avanza solo.
+ * Se detiene al pasar el mouse o usar el teclado, y no avanza solo si el usuario pidió menos movimiento.
+ * Debe crearse al declarar las propiedades de un componente.
  */
 export class CarouselController {
   private readonly selected = signal(0);
@@ -12,7 +12,7 @@ export class CarouselController {
   private readonly reducedMotion =
     inject(DOCUMENT).defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false;
 
-  /** Índice activo, siempre dentro del rango aunque cambie la cantidad de elementos. */
+  /** Posición actual. Nunca se sale de la lista aunque cambie la cantidad de elementos. */
   readonly index = computed(() => {
     const count = this.count();
     return count ? Math.min(this.selected(), count - 1) : 0;

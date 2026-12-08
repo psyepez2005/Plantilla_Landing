@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 /*
- * Tema: ThemeService escribe las variables --lp-* en :root a partir de config.theme.
- * Los valores de aquí son solo el respaldo mientras carga la configuración.
+ * Colores, fuentes y bordes del tema. ThemeService los reemplaza con los de la configuración.
+ * Los valores de aquí solo se usan mientras carga la configuración.
  */
 :root {
   --lp-color-primary: #c8202f;
@@ -60,7 +60,7 @@
   --radius-xl: var(--lp-radius-xl);
 }
 
-/* Contenedor de contenido: 1200px de referencia con márgenes laterales en pantallas chicas. */
+/* Ancho máximo del contenido, con márgenes a los lados en pantallas chicas. */
 @utility container-lp {
   width: 100%;
   max-width: calc(1200px + 2 * var(--lp-gutter, 20px));
@@ -71,7 +71,7 @@
   }
 }
 
-/* Tipografía del diseño (escala de Figma). */
+/* Tamaños de texto del diseño. */
 @utility text-eyebrow {
   font-family: var(--lp-font-label);
   font-size: 12px;
@@ -149,7 +149,7 @@
   }
 }
 
-/* Marquesina de logos (sección Clientes). */
+/* Movimiento de la fila de logos de Clientes. */
 @keyframes lp-marquee {
   to {
     transform: translateX(-50%);

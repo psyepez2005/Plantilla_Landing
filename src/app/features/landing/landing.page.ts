@@ -44,9 +44,9 @@ export class LandingPage {
   // TEMPORAL: eliminar cuando el SetPanel configure el layout
   private readonly variantState = inject(VariantStateService);
 
-  /** Variante efectiva de una sección: override local (botón temporal) ?? layout de la configuración. */
+  /** Variante que se muestra: la elegida con el botón temporal o, si no hay, la de la configuración. */
   protected layout<K extends SectionKey>(section: K): SectionLayout<K> {
-    // TEMPORAL: eliminar cuando el SetPanel configure el layout (dejar solo el layout de la configuración)
+    // TEMPORAL: eliminar cuando el SetPanel configure el layout. Dejar solo la variante de la configuración.
     const override = this.variantState.override(section) as SectionLayout<K> | undefined;
     return override ?? this.config().sections[section].layout;
   }

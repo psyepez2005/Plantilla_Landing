@@ -3,8 +3,8 @@ import { Injectable, signal } from '@angular/core';
 import { AnyLayout, SECTION_LAYOUTS, SectionKey } from '../models/landing-config.model';
 
 /**
- * Guarda el override local de variante por sección (botón temporal de la maqueta).
- * La variante efectiva es `override ?? config.layout`.
+ * Guarda la variante elegida con el botón temporal en cada sección.
+ * Si no se eligió ninguna, se usa la que indica la configuración.
  */
 @Injectable({ providedIn: 'root' })
 export class VariantStateService {

@@ -8,9 +8,9 @@ import { ServiceBentoCard } from './service-bento-card';
 
 /**
  * Servicios.
- * v1: Bento (2 tarjetas grandes + fila de 3).
- * v2: Tarjetas horizontales (bento asimétrico de tarjetas grises).
- * v3: Una card grande (servicio destacado con pestañas y flechas).
+ * v1: dos tarjetas grandes y una fila de tres.
+ * v2: tarjetas grises horizontales de distintos tamaños.
+ * v3: una tarjeta grande con un servicio a la vez, pestañas y flechas.
  */
 @Component({
   selector: 'app-services-section',
@@ -28,7 +28,7 @@ export class ServicesSection {
   protected readonly items = computed(() => this.data().items);
   protected readonly featured = computed(() => this.items().slice(0, 2));
   protected readonly rest = computed(() => this.items().slice(2));
-  /** Ítems que no caben en el bento de 5 de la variante v2. */
+  /** Servicios que sobran después de los 5 que caben en la variante v2. */
   protected readonly overflow = computed(() => this.items().slice(5));
 
   protected readonly selector = new CarouselController(() => this.items().length);

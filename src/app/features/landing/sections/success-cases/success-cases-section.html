@@ -7,7 +7,7 @@
 
     @switch (layout()) {
       @case ('v1') {
-        <!-- v1 · Bento asimétrico -->
+        <!-- v1 · Tarjetas con imagen arriba -->
         <ul
           class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
         >
@@ -24,7 +24,7 @@
       }
 
       @case ('v2') {
-        <!-- v2 · Editorial abierto -->
+        <!-- v2 · Filas con número e imagen pequeña -->
         <ul class="flex flex-col gap-4">
           @for (item of cases; track $index) {
             <li
@@ -42,7 +42,7 @@
       }
 
       @case ('v3') {
-        <!-- v3 · Spotlight interactivo -->
+        <!-- v3 · Lista con imagen del caso elegido -->
         <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
           <ul class="flex flex-col gap-3 lg:w-[564px] lg:shrink-0 lg:gap-5">
             @for (item of cases; track $index) {

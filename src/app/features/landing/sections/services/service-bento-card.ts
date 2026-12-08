@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ServiceItem } from '../../../../core/models/landing-config.model';
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 
-/** Tarjeta gris de la variante v2 de Servicios (barra de acento junto al título). */
+/** Tarjeta gris de la variante v2 de Servicios, con una barra de color junto al título. */
 @Component({
   selector: 'app-service-bento-card',
   imports: [AppImage],
@@ -25,8 +25,8 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
 })
 export class ServiceBentoCard {
   readonly item = input.required<ServiceItem>();
-  /** Alto de la imagen (clases de Tailwind). */
+  /** Alto de la imagen, con clases de Tailwind. */
   readonly imageClass = input<string>('h-[200px]');
-  /** Padding del cuerpo (clases de Tailwind). */
+  /** Espacio interior del texto, con clases de Tailwind. */
   readonly bodyClass = input<string>('p-5');
 }

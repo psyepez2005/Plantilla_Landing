@@ -6,7 +6,7 @@
 
     @switch (layout()) {
       @case ('v1') {
-        <!-- v1 · Bento -->
+        <!-- v1 · Tarjetas en mosaico -->
         <div class="flex flex-col gap-8 md:gap-10">
           <ul class="grid gap-8 md:grid-cols-2 md:gap-10">
             @for (item of featured(); track $index) {
@@ -38,7 +38,7 @@
       }
 
       @case ('v2') {
-        <!-- v2 · Tarjetas horizontales (bento asimétrico) -->
+        <!-- v2 · Tarjetas horizontales -->
         @let i = items();
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-5 lg:grid lg:grid-cols-12 lg:items-start">
@@ -79,7 +79,7 @@
       }
 
       @case ('v3') {
-        <!-- v3 · Una card grande -->
+        <!-- v3 · Una tarjeta grande -->
         @let tabsId = anchorId() + '-tab';
         @let panelId = anchorId() + '-panel';
         @if (selected(); as item) {

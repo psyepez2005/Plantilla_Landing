@@ -13,7 +13,7 @@ import { DOCUMENT } from '@angular/common';
 import type { Map as LeafletMap, Marker } from 'leaflet';
 import { MapConfig } from '../../../../core/models/landing-config.model';
 
-/** Atribución exigida por la licencia de los mapas de OpenStreetMap. */
+/** Crédito que OpenStreetMap pide mostrar en sus mapas. */
 const OSM_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
@@ -21,8 +21,8 @@ const PIN_SVG =
   '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3C12.2 3 7.5 7.7 7.5 13.5 7.5 21.375 18 33 18 33s10.5-11.625 10.5-19.5C28.5 7.7 23.8 3 18 3Zm0 14.25a3.75 3.75 0 1 1 0-7.5 3.75 3.75 0 0 1 0 7.5Z" fill="currentColor"/></svg>';
 
 /**
- * Mapa de Leaflet + OpenStreetMap (sin API key) con el pin y la etiqueta del diseño.
- * Leaflet se carga de forma diferida para no pesar en la carga inicial.
+ * Mapa de OpenStreetMap con el marcador y la etiqueta del diseño. No necesita clave.
+ * La librería del mapa se descarga después, para que la página abra más rápido.
  */
 @Component({
   selector: 'app-contact-map',
@@ -73,7 +73,7 @@ export class ContactMap {
     this.marker = L.marker([lat, lng], { icon, keyboard: false, interactive: false }).addTo(this.leafletMap);
   }
 
-  /** Etiqueta oscura + pin rojo, como el nodo "Central Pin & Tooltip" de Figma. */
+  /** Etiqueta oscura y marcador rojo, igual que en Figma. */
   private buildPin(label: string): HTMLElement {
     const root = this.document.createElement('div');
     root.className = 'absolute flex -translate-x-1/2 -translate-y-full flex-col items-center';

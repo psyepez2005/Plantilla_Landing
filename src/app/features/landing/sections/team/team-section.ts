@@ -7,7 +7,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
  * Equipo.
  * v1: fotos grandes verticales.
  * v2: tarjetas centradas con foto circular.
- * v3: avatar circular con texto al lado.
+ * v3: foto circular pequeña con el texto al lado.
  */
 @Component({
   selector: 'app-team-section',
