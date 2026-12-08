@@ -10,7 +10,10 @@ import { VariantStateService } from '../../../core/services/variant-state.servic
 @Component({
   selector: 'app-variant-switcher',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'absolute right-2 top-2 z-60' },
+  host: {
+    class: 'absolute right-2 z-60',
+    '[class]': "belowNavbar() ? 'top-[84px] lg:top-[116px]' : 'top-2'",
+  },
   template: `
     @if (total() > 1) {
       <button
@@ -27,6 +30,8 @@ import { VariantStateService } from '../../../core/services/variant-state.servic
 export class VariantSwitcher {
   readonly section = input.required<SectionKey>();
   readonly current = input.required<AnyLayout>();
+  /** En el hero se baja para no tapar el navbar flotante. */
+  readonly belowNavbar = input<boolean>(false);
 
   protected readonly state = inject(VariantStateService);
   private readonly layouts = computed<readonly AnyLayout[]>(() => SECTION_LAYOUTS[this.section()]);

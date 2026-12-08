@@ -29,9 +29,9 @@ import { Icon } from '../../../../shared/ui/icon/icon';
   template: `
     <div class="container-lp">
       <header
-        class="pointer-events-auto relative flex h-16 items-center gap-6 rounded-[12px] bg-surface px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:px-8 lg:h-20 lg:gap-10"
+        class="pointer-events-auto relative flex h-16 items-center gap-6 rounded-[12px] bg-surface px-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] md:px-8 lg:h-20 xl:gap-10"
       >
-        <a [href]="'#' + (items()[0]?.target ?? '')" class="flex min-w-0 flex-1 items-center">
+        <a [href]="'#' + (items()[0]?.target ?? '')" class="flex min-w-[150px] flex-1 items-center lg:min-w-[199px]">
           <app-image
             class="h-[26px] w-[150px] lg:h-[35px] lg:w-[199px]"
             [src]="company().logo.url"
@@ -47,7 +47,7 @@ import { Icon } from '../../../../shared/ui/icon/icon';
             @for (item of items(); track item.target) {
               <li>
                 <a
-                  class="text-label-nav flex h-full items-center px-4 transition-colors"
+                  class="text-label-nav flex h-full items-center px-3 transition-colors xl:px-4"
                   [class]="item.target === active() ? 'bg-primary text-on-dark' : 'text-ink hover:text-primary'"
                   [href]="'#' + item.target"
                   [attr.aria-current]="item.target === active() ? 'location' : null"

@@ -18,7 +18,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
             {{ item().title }}
           </span>
         </h3>
-        <p class="text-base leading-[26px] text-ink">{{ item().description }}</p>
+        <p class="text-base leading-[26px] text-ink lg:line-clamp-3">{{ item().description }}</p>
       </div>
     </article>
   `,

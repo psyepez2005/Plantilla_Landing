@@ -21,7 +21,7 @@
           </ul>
           @if (rest().length) {
             <ul
-              class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0"
+              class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0"
             >
               @for (item of rest(); track $index) {
                 <li class="flex w-[72%] shrink-0 snap-start flex-col sm:w-[45%] md:w-auto">

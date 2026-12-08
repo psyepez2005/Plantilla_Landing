@@ -24,7 +24,7 @@ import { TextBlockCard } from './text-block-card';
             <div class="flex flex-col gap-8 md:gap-12">
               <div class="flex flex-col gap-4 md:items-center md:gap-6 md:text-center">
                 <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" align="center-md" />
-                <p class="text-base leading-[26px] text-body md:max-w-[540px]">{{ data().description }}</p>
+                <p class="text-base leading-[26px] text-body md:max-w-[700px]">{{ data().description }}</p>
               </div>
               <ul class="grid gap-6 md:grid-cols-2 md:gap-12">
                 @for (block of data().textBlocks; track $index) {

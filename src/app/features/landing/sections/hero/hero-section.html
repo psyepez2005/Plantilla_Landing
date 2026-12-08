@@ -127,7 +127,7 @@
       class="absolute z-10 flex size-11 items-center justify-center rounded-sm bg-surface text-primary shadow-sm transition-colors hover:bg-surface-alt"
       [class]="
         layout() === 'v1'
-          ? 'right-[76px] bottom-8 md:top-[361px] md:right-auto md:bottom-auto md:left-5'
+          ? 'right-[76px] bottom-8 min-[1340px]:top-[361px] min-[1340px]:right-auto min-[1340px]:bottom-auto min-[1340px]:left-5'
           : 'top-[138px] left-5 md:top-[161px]'
       "
       [attr.aria-label]="ui().previous"
@@ -138,7 +138,7 @@
     <button
       type="button"
       class="absolute z-10 flex size-11 items-center justify-center rounded-sm bg-surface text-primary shadow-sm transition-colors hover:bg-surface-alt"
-      [class]="layout() === 'v1' ? 'right-5 bottom-8 md:top-[361px] md:bottom-auto' : 'top-[138px] right-5 md:top-[161px]'"
+      [class]="layout() === 'v1' ? 'right-5 bottom-8 min-[1340px]:top-[361px] min-[1340px]:bottom-auto' : 'top-[138px] right-5 md:top-[161px]'"
       [attr.aria-label]="ui().next"
       (click)="carousel.next()"
     >

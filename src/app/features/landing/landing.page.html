@@ -10,7 +10,7 @@
       <div class="relative">
         <app-hero-section [data]="s.hero.data" [layout]="layout('hero')" [anchorId]="s.hero.anchorId" [ui]="c.ui" />
         @if (showVariantSwitcher) {
-          <app-variant-switcher section="hero" [current]="layout('hero')" />
+          <app-variant-switcher section="hero" [current]="layout('hero')" [belowNavbar]="true" />
         }
       </div>
     }

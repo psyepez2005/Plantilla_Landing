@@ -12,9 +12,11 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: `
     @if (mode() === 'lined') {
       <div class="flex items-center gap-4 md:gap-6">
-        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
-        <h2 class="text-heading-section shrink text-center text-ink" [id]="headingId()">{{ title() }}</h2>
-        <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+        <span class="h-px min-w-4 flex-1 bg-line" aria-hidden="true"></span>
+        <h2 class="text-center text-xs leading-5 font-bold tracking-[0.1em] text-ink uppercase md:text-base md:leading-6" [id]="headingId()">
+          {{ title() }}
+        </h2>
+        <span class="h-px min-w-4 flex-1 bg-line" aria-hidden="true"></span>
       </div>
     } @else {
       <div class="flex flex-col gap-4 md:gap-6" [class]="alignClass[align()]">

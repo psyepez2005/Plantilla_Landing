@@ -35,3 +35,27 @@ los diseños mientras el SetPanel no existe.
   `// TEMPORAL: eliminar cuando el SetPanel configure el layout` (solo en `landing.page.ts`/`.html`).
 
 El catálogo de variantes está en `docs/variantes.md`.
+
+## Estructura
+
+```
+src/app/
+  core/models/          landing-config.model.ts (contrato y catálogo de layouts)
+  core/services/        landing-config.service.ts (+ mapper), theme.service.ts, variant-state.service.ts
+  shared/ui/            app-image, app-button, section-title, icon, contact-item, social-link,
+                        carousel (controlador), variant-switcher
+  features/landing/     landing.page, layout/ (navbar, footer), sections/ (una carpeta por sección)
+public/mock/            landing-config.json + images/
+docs/                   contrato-configuracion.md, variantes.md
+```
+
+## Notas
+
+- **Tema:** `ThemeService` escribe `config.theme` como variables `--lp-*` en `:root`; `src/styles.css` las expone a
+  Tailwind (`bg-primary`, `font-label`, `rounded-lg`…). Las plantillas no usan colores hexadecimales.
+- **Mapa:** Leaflet + OpenStreetMap, sin API key. Se carga de forma diferida. La URL de tiles y la atribución de OSM
+  son lo único fijo del componente (lo exige la licencia).
+- **Accesibilidad:** landmarks (`header`, `nav`, `main`, `footer`), `alt` desde la config, foco visible, carruseles
+  operables con teclado (flechas ←/→, botones con `aria-label`) y autoplay desactivado con `prefers-reduced-motion`.
+- **Responsive:** mobile-first, revisado en 390, 768, 1024 y 1440 px, tomando como referencia la página
+  `Landing - Mobile` del Figma.

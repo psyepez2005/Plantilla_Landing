@@ -62,7 +62,7 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
 
       <div class="bg-ink">
         <div
-          class="container-lp flex flex-col gap-1 py-4 text-sm leading-[22px] text-on-dark/55 md:flex-row md:items-center md:justify-between md:py-6"
+          class="container-lp flex flex-col gap-1 py-4 text-sm leading-[22px] text-on-dark/55 md:py-6 lg:flex-row lg:items-center lg:justify-between"
         >
           <p>{{ footer().copyright }}</p>
           <ul class="flex flex-wrap items-center">

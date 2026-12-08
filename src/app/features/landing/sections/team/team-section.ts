@@ -24,7 +24,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
         @switch (layout()) {
           @case ('v1') {
             <ul
-              class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
+              class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
             >
               @for (member of members; track $index) {
                 <li class="flex w-[72%] shrink-0 snap-start flex-col sm:w-[45%] md:w-auto">
