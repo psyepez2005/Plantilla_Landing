@@ -18,11 +18,11 @@ import { VariantStateService } from '../../../core/services/variant-state.servic
     @if (total() > 1) {
       <button
         type="button"
-        class="rounded-full border-2 border-yellow-400 bg-gray-900 px-3 py-1.5 font-mono text-xs font-bold text-yellow-400 shadow-lg hover:bg-gray-800"
+        class="flex size-8 items-center justify-center rounded-full bg-yellow-400 font-mono text-sm font-bold text-black shadow-lg hover:bg-yellow-300"
         [attr.aria-label]="'Cambiar variante de ' + section() + ' (' + position() + ' de ' + total() + ')'"
         (click)="state.next(section(), current())"
       >
-        Variante {{ position() }}/{{ total() }}
+        {{ position() }}
       </button>
     }
   `,

@@ -26,7 +26,7 @@ Ningún componente llama a `HttpClient`. El contrato está documentado en `docs/
 
 ## Botón temporal de variantes
 
-Cada sección con más de una variante muestra un botón `Variante n/m` en su esquina superior derecha. Sirve para revisar
+Cada sección con más de una variante muestra un botón amarillo con el número de la variante actual en su esquina superior derecha. Sirve para revisar
 los diseños mientras el SetPanel no existe.
 
 - Para ocultarlo: `showVariantSwitcher: false` en `src/environments/environment.ts`.
