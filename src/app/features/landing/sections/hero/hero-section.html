@@ -30,7 +30,7 @@
             [attr.inert]="active ? null : ''"
           >
             <app-image
-              class="absolute inset-0"
+              class="absolute inset-0 animate-load-fade"
               [src]="slide.background.url"
               [alt]="slide.background.alt"
               [eager]="$first"
@@ -44,19 +44,19 @@
             <div class="container-lp relative pt-[200px] md:pt-[230px]">
               <div class="flex max-w-[700px] flex-col gap-6 md:gap-8">
                 @if ($first) {
-                  <h1 class="font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
+                  <h1 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
                     {{ slide.title }}
                   </h1>
                 } @else {
-                  <h2 class="font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
+                  <h2 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
                     {{ slide.title }}
                   </h2>
                 }
-                <p class="text-base leading-[26px] font-semibold text-on-dark/88 md:text-lg md:leading-[30px]">
+                <p class="animate-load-rise text-base leading-[26px] font-semibold text-on-dark/88 md:text-lg md:leading-[30px]">
                   {{ slide.subtitle }}
                 </p>
                 @if (slide.buttons.length) {
-                  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                  <div class="flex animate-load-rise flex-col gap-3 [--lp-rise-distance:80px] sm:flex-row sm:flex-wrap sm:gap-4">
                     @for (button of slide.buttons; track $index) {
                       <app-button [label]="button.label" [href]="button.url" [variant]="buttonVariant(button)" />
                     }
@@ -70,17 +70,19 @@
     }
     @case ('v2') {
       <div class="relative h-[320px] bg-surface-dark md:h-[380px]">
-        @for (slide of slides; track $index) {
-          <app-image
-            class="absolute inset-0 transition-opacity duration-700"
-            [class]="$index === current ? 'opacity-100' : 'opacity-0'"
-            [src]="slide.background.url"
-            [alt]="$index === current ? slide.background.alt : ''"
-            [eager]="$first"
-            placeholderClass="bg-surface-dark text-secondary"
-            [showPlaceholderIcon]="false"
-          />
-        }
+        <div class="absolute inset-0 animate-load-fade">
+          @for (slide of slides; track $index) {
+            <app-image
+              class="absolute inset-0 transition-opacity duration-700"
+              [class]="$index === current ? 'opacity-100' : 'opacity-0'"
+              [src]="slide.background.url"
+              [alt]="$index === current ? slide.background.alt : ''"
+              [eager]="$first"
+              placeholderClass="bg-surface-dark text-secondary"
+              [showPlaceholderIcon]="false"
+            />
+          }
+        </div>
         <div
           class="absolute inset-0 bg-linear-to-b from-overlay-start/75 via-overlay-middle/85 via-72% to-overlay-end/95"
           aria-hidden="true"
@@ -99,17 +101,17 @@
             [attr.inert]="active ? null : ''"
           >
             @if ($first) {
-              <h1 class="font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
+              <h1 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
                 {{ slide.title }}
               </h1>
             } @else {
-              <h2 class="font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
+              <h2 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
                 {{ slide.title }}
               </h2>
             }
-            <p class="text-base leading-[26px] text-body/80 md:text-lg md:leading-[30px]">{{ slide.subtitle }}</p>
+            <p class="animate-load-rise text-base leading-[26px] text-body/80 md:text-lg md:leading-[30px]">{{ slide.subtitle }}</p>
             @if (slide.buttons.length) {
-              <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+              <div class="flex animate-load-rise flex-col gap-3 [--lp-rise-distance:80px] sm:flex-row sm:flex-wrap sm:gap-4">
                 @for (button of slide.buttons; track $index) {
                   <app-button [label]="button.label" [href]="button.url" [variant]="buttonVariant(button)" />
                 }

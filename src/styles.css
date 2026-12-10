@@ -155,3 +155,82 @@
     transform: translateX(-50%);
   }
 }
+
+/*
+ * Animaciones del frame Motion de Figma. El detalle está en docs/animaciones.md.
+ * Solo se mueven transform, scale y opacity, para no recalcular el layout.
+ */
+:root {
+  --lp-motion-load-duration: 250ms;
+  --lp-motion-load-delay: 100ms;
+  --lp-motion-hover-duration: 250ms;
+  --lp-motion-reveal-duration: 600ms;
+  --lp-motion-reveal-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --lp-motion-reveal-distance: 60px;
+}
+
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lp-rise-distance, 60px));
+  }
+}
+
+@keyframes lp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Entrada del hero al cargar la página. */
+@utility animate-load-rise {
+  animation: lp-rise var(--lp-motion-load-duration) ease-out var(--lp-motion-load-delay) both;
+}
+
+@utility animate-load-fade {
+  animation: lp-fade var(--lp-motion-load-duration) ease-out var(--lp-motion-load-delay) both;
+}
+
+/*
+ * Entrada al aparecer en pantalla. La directiva appReveal agrega lp-reveal y, al verse, lp-revealed.
+ * lp-reveal-up sube el elemento y lp-reveal-zoom acerca su imagen. Pueden ir en el mismo elemento o dentro.
+ */
+.lp-reveal {
+  --lp-reveal-transition: var(--lp-motion-reveal-duration) var(--lp-motion-reveal-ease) var(--lp-reveal-delay, 0ms);
+  opacity: 0;
+  transition: opacity var(--lp-reveal-transition);
+}
+
+.lp-reveal.lp-revealed {
+  opacity: 1;
+}
+
+.lp-reveal.lp-reveal-up,
+.lp-reveal .lp-reveal-up {
+  transform: translateY(var(--lp-motion-reveal-distance));
+  transition:
+    opacity var(--lp-reveal-transition),
+    transform var(--lp-reveal-transition);
+}
+
+.lp-reveal .lp-reveal-zoom img {
+  transform: scale(1.157);
+}
+
+.lp-revealed.lp-reveal-up,
+.lp-revealed .lp-reveal-up,
+.lp-revealed .lp-reveal-zoom img {
+  transform: none;
+}
+
+/* Acercamiento de la imagen al pasar el mouse sobre una tarjeta con la clase group. */
+.lp-reveal-zoom img,
+.lp-hover-zoom img {
+  transition:
+    scale var(--lp-motion-hover-duration) ease-out,
+    transform var(--lp-reveal-transition, 0s);
+}
+
+.group:hover .lp-hover-zoom img {
+  scale: var(--lp-hover-zoom, 1.06);
+}

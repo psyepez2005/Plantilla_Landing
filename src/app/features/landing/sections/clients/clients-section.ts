@@ -3,8 +3,11 @@ import { ClientsData, SectionLayout } from '../../../../core/models/landing-conf
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 
-/** Segundos que tarda cada logo en recorrer la marquesina. */
-const SECONDS_PER_LOGO = 3;
+/**
+ * Segundos que tarda cada logo en recorrer la marquesina.
+ * En Figma la fila avanza unos 79 px por segundo; con 2 s por logo da unos 77 px por segundo en escritorio.
+ */
+const SECONDS_PER_LOGO = 2;
 
 /**
  * Clientes. Tiene una sola variante: una fila de logos en gris que se mueve sin parar.
