@@ -10,14 +10,18 @@
         <!-- v1 · Tarjetas con imagen arriba -->
         <ul
           appRevealItems="1"
-          class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
+          class="lp-dim-group -mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
         >
           @for (item of cases; track $index) {
-            <li class="flex w-[82%] shrink-0 snap-start flex-col rounded-lg border border-line bg-surface sm:w-[46%] md:w-auto">
-              <app-image class="h-[200px] w-full rounded-t-lg md:h-[260px] lg:h-[314px]" [src]="item.image.url" [alt]="item.image.alt" />
-              <div class="flex flex-col gap-1 px-6 py-5">
-                <h3 class="text-lg leading-[26px] font-semibold text-ink uppercase">{{ item.title }}</h3>
-                <p class="text-sm leading-[22px] text-body">{{ item.description }}</p>
+            <li class="flex w-[82%] shrink-0 snap-start sm:w-[46%] md:w-auto">
+              <div class="lp-dim-item group flex w-full flex-col rounded-lg border border-line bg-surface hover:border-secondary/50">
+                <app-image class="h-[200px] w-full rounded-t-lg md:h-[260px] lg:h-[314px]" [src]="item.image.url" [alt]="item.image.alt" />
+                <div class="flex flex-col gap-1 px-6 py-5">
+                  <h3 class="text-lg leading-[26px] font-semibold text-ink uppercase transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary">
+                    {{ item.title }}
+                  </h3>
+                  <p class="text-sm leading-[22px] text-body">{{ item.description }}</p>
+                </div>
               </div>
             </li>
           }
@@ -26,17 +30,21 @@
 
       @case ('v2') {
         <!-- v2 · Filas con número e imagen pequeña -->
-        <ul class="flex flex-col gap-4" appRevealItems="1" revealEffect="alternate">
+        <ul class="lp-dim-group flex flex-col gap-4" appRevealItems="1" revealEffect="alternate">
           @for (item of cases; track $index) {
-            <li
-              class="grid gap-4 rounded-lg border border-line bg-surface p-5 md:grid-cols-[minmax(0,1fr)_200px] md:gap-x-7 md:px-8 lg:flex lg:items-center lg:py-5"
-            >
-              <div class="flex flex-col gap-2 lg:w-[254px] lg:shrink-0">
-                <p class="text-base leading-[26px] text-accent">{{ number($index) }}</p>
-                <h3 class="text-xl leading-8 font-semibold text-ink md:text-2xl">{{ item.title }}</h3>
+            <li>
+              <div
+                class="lp-dim-item group grid gap-4 rounded-lg border border-line bg-surface p-5 hover:border-secondary/50 md:grid-cols-[minmax(0,1fr)_200px] md:gap-x-7 md:px-8 lg:flex lg:items-center lg:py-5"
+              >
+                <div class="flex flex-col gap-2 lg:w-[254px] lg:shrink-0">
+                  <p class="text-base leading-[26px] text-accent">{{ number($index) }}</p>
+                  <h3 class="text-xl leading-8 font-semibold text-ink transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary md:text-2xl">
+                    {{ item.title }}
+                  </h3>
+                </div>
+                <p class="flex-1 text-base leading-[26px] text-ink md:col-start-1">{{ item.description }}</p>
+                <app-image class="h-[160px] w-full shrink-0 rounded-md md:col-start-2 md:row-span-2 md:row-start-1 md:h-32 md:self-center lg:w-[200px]" [src]="item.image.url" [alt]="item.image.alt" />
               </div>
-              <p class="flex-1 text-base leading-[26px] text-ink md:col-start-1">{{ item.description }}</p>
-              <app-image class="h-[160px] w-full shrink-0 rounded-md md:col-start-2 md:row-span-2 md:row-start-1 md:h-32 md:self-center lg:w-[200px]" [src]="item.image.url" [alt]="item.image.alt" />
             </li>
           }
         </ul>

@@ -45,19 +45,19 @@
             <div class="container-lp relative pt-[200px] md:pt-[230px]">
               <div class="flex max-w-[700px] flex-col gap-6 md:gap-8">
                 @if ($first) {
-                  <h1 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
+                  <h1 [appReplayAnimation]="active ? current : null" class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
                     {{ slide.title }}
                   </h1>
                 } @else {
-                  <h2 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
+                  <h2 [appReplayAnimation]="active ? current : null" class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-on-dark md:text-[60px] md:leading-16">
                     {{ slide.title }}
                   </h2>
                 }
-                <p class="animate-load-rise text-base leading-[26px] font-semibold text-on-dark/88 md:text-lg md:leading-[30px]">
+                <p [appReplayAnimation]="active ? current : null" class="animate-load-rise text-base leading-[26px] font-semibold text-on-dark/88 md:text-lg md:leading-[30px]">
                   {{ slide.subtitle }}
                 </p>
                 @if (slide.buttons.length) {
-                  <div class="flex animate-load-rise flex-col gap-3 [--lp-rise-distance:80px] sm:flex-row sm:flex-wrap sm:gap-4">
+                  <div [appReplayAnimation]="active ? current : null" class="flex animate-load-rise flex-col gap-3 [--lp-rise-distance:80px] sm:flex-row sm:flex-wrap sm:gap-4">
                     @for (button of slide.buttons; track $index) {
                       <app-button [label]="button.label" [href]="button.url" [variant]="buttonVariant(button)" />
                     }
@@ -102,17 +102,17 @@
             [attr.inert]="active ? null : ''"
           >
             @if ($first) {
-              <h1 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
+              <h1 [appReplayAnimation]="active ? current : null" class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
                 {{ slide.title }}
               </h1>
             } @else {
-              <h2 class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
+              <h2 [appReplayAnimation]="active ? current : null" class="animate-load-rise font-heading text-[34px] leading-10 font-bold text-body md:text-[60px] md:leading-[68px]">
                 {{ slide.title }}
               </h2>
             }
-            <p class="animate-load-rise text-base leading-[26px] text-body/80 md:text-lg md:leading-[30px]">{{ slide.subtitle }}</p>
+            <p [appReplayAnimation]="active ? current : null" class="animate-load-rise text-base leading-[26px] text-body/80 md:text-lg md:leading-[30px]">{{ slide.subtitle }}</p>
             @if (slide.buttons.length) {
-              <div class="flex animate-load-rise flex-col gap-3 [--lp-rise-distance:80px] sm:flex-row sm:flex-wrap sm:gap-4">
+              <div [appReplayAnimation]="active ? current : null" class="flex animate-load-rise flex-col gap-3 [--lp-rise-distance:80px] sm:flex-row sm:flex-wrap sm:gap-4">
                 @for (button of slide.buttons; track $index) {
                   <app-button [label]="button.label" [href]="button.url" [variant]="buttonVariant(button)" />
                 }

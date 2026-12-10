@@ -116,3 +116,22 @@ Ninguna se aplicó: el layout de `FINAL` manda, y ninguna animación necesitaba 
 | Sobre nosotros | Dos bloques: textos y cifras | Ya eran dos secciones: `about` y `stats` |
 | Servicios | Instancia de 1438 px en x 1. Las tarjetas grandes miden 580 px y las de la tercera fila 373 px, con 40 px de separación | 1200 px y las mismas proporciones |
 | Footer | Columnas en x 188, dentro del contenedor de 1064 px | Contenedor de 1200 px |
+
+## Microinteracciones
+
+Pedidas después del Figma, con las referencias de la carpeta `microinteracciones/`. Todas duran 250 ms con ease-out.
+
+| Elemento | Disparador | Efecto |
+|---|---|---|
+| Texto y botones del hero | Cambio de slide | Repiten su entrada en el slide que llega, con `appReplayAnimation`. El que sale no se anima |
+| Botón con borde claro | Hover | Fondo blanco y letras oscuras. Se usa en el hero v1 y en el CTA v1 |
+| Casos de éxito v1 y v2 | Hover | El caso marca su borde y su título pasa a color primario; los demás bajan a 70 % de opacidad, con `lp-dim-group` y `lp-dim-item` |
+| CTA v2 | Continuo | Brillo de vidrio rojizo que cruza el banner de izquierda a derecha cada 4 s, con `lp-shine`. Pasa también sobre el botón |
+| Misión y visión | Hover | El borde se marca |
+| Cifras, todas las variantes | Hover | Aparece una línea roja debajo de la cifra y el número pasa a color primario |
+| Equipo, todas las variantes | Hover | La foto se acerca 6 % y el nombre pasa a color primario |
+| Testimonios, las dos variantes | Hover | El comentario se eleva 4 px, marca su borde y su sombra, aparece una línea roja arriba y el autor pasa a color primario |
+
+- Los colores salen del tema: primario, línea y secundario.
+- Con `prefers-reduced-motion`, los cambios son instantáneos y el brillo no se repite.
+- En los elementos que tienen una entrada, las transiciones de color se suman a las de la entrada (`--lp-hover-transitions`), para que el hover no herede su espera.

@@ -7,7 +7,9 @@ import { TextBlock } from '../../../../core/models/landing-config.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block h-full' },
   template: `
-    <article class="flex h-full flex-col gap-4 rounded-lg bg-surface-alt p-6">
+    <article
+      class="flex h-full flex-col gap-4 rounded-lg border border-transparent bg-surface-alt p-6 transition-colors duration-(--lp-motion-hover-duration) ease-out hover:border-secondary/50"
+    >
       <div class="flex items-center gap-6">
         <h3 class="text-heading-section text-ink">{{ block().title }}</h3>
         <span class="h-px flex-1 bg-line" aria-hidden="true"></span>

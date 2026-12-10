@@ -49,7 +49,7 @@ import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
           <div class="container-lp">
             <div
               appReveal
-              class="lp-reveal-drop relative flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-surface-dark px-6 py-10 md:flex-row md:items-center md:gap-8 md:px-16 md:py-12"
+              class="lp-reveal-drop lp-shine relative flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-surface-dark px-6 py-10 md:flex-row md:items-center md:gap-8 md:px-16 md:py-12"
             >
               @if (bg?.url) {
                 <app-image class="absolute inset-0 opacity-25" [src]="bg?.url" [alt]="bg?.alt ?? ''" />

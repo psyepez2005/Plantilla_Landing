@@ -29,10 +29,10 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
               class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
             >
               @for (member of members; track $index) {
-                <li class="flex w-[72%] shrink-0 snap-start flex-col sm:w-[45%] md:w-auto">
-                  <app-image class="aspect-[373/426] w-full rounded-lg" [src]="member.photo.url" [alt]="member.photo.alt" />
+                <li class="group flex w-[72%] shrink-0 snap-start flex-col sm:w-[45%] md:w-auto">
+                  <app-image class="lp-hover-zoom aspect-[373/426] w-full rounded-lg" [src]="member.photo.url" [alt]="member.photo.alt" />
                   <div class="flex flex-col gap-1 py-4">
-                    <h3 class="text-lg leading-[26px] font-semibold text-body">{{ member.name }}</h3>
+                    <h3 class="text-lg leading-[26px] font-semibold text-body transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary">{{ member.name }}</h3>
                     <p class="text-sm leading-[22px] text-accent">{{ member.role }}</p>
                   </div>
                 </li>
@@ -42,9 +42,9 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
           @case ('v2') {
             <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" appRevealItems="1">
               @for (member of members; track $index) {
-                <li class="flex flex-col items-center gap-3 rounded-lg border border-line bg-surface px-8 py-10 text-center">
-                  <app-image class="size-[150px] rounded-full md:size-[182px]" [src]="member.photo.url" [alt]="member.photo.alt" />
-                  <h3 class="text-lg leading-[26px] font-semibold text-ink">{{ member.name }}</h3>
+                <li class="group flex flex-col items-center gap-3 rounded-lg border border-line bg-surface px-8 py-10 text-center">
+                  <app-image class="lp-hover-zoom size-[150px] rounded-full md:size-[182px]" [src]="member.photo.url" [alt]="member.photo.alt" />
+                  <h3 class="text-lg leading-[26px] font-semibold text-ink transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary">{{ member.name }}</h3>
                   <p class="text-sm leading-[22px] text-primary">{{ member.role }}</p>
                 </li>
               }
@@ -53,10 +53,10 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
           @case ('v3') {
             <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" appRevealItems="1">
               @for (member of members; track $index) {
-                <li class="flex items-center gap-6">
-                  <app-image class="size-20 shrink-0 rounded-full md:size-[104px]" [src]="member.photo.url" [alt]="member.photo.alt" />
+                <li class="group flex items-center gap-6">
+                  <app-image class="lp-hover-zoom size-20 shrink-0 rounded-full md:size-[104px]" [src]="member.photo.url" [alt]="member.photo.alt" />
                   <div class="flex min-w-0 flex-col gap-1">
-                    <h3 class="text-lg leading-[26px] font-semibold text-ink uppercase">{{ member.name }}</h3>
+                    <h3 class="text-lg leading-[26px] font-semibold text-ink uppercase transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary">{{ member.name }}</h3>
                     <p class="text-sm leading-[22px] text-muted">{{ member.role }}</p>
                   </div>
                 </li>

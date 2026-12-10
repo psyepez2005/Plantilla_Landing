@@ -168,6 +168,12 @@
   --lp-motion-reveal-ease: cubic-bezier(0.25, 1, 0.5, 1);
   --lp-motion-reveal-distance: 60px;
   --lp-motion-drop-scale: 1.12;
+  --lp-motion-shine-duration: 4s;
+  /* Transiciones de los hover, para los elementos que además tienen una entrada. */
+  --lp-hover-transitions:
+    color var(--lp-motion-hover-duration) ease-out, background-color var(--lp-motion-hover-duration) ease-out,
+    border-color var(--lp-motion-hover-duration) ease-out, box-shadow var(--lp-motion-hover-duration) ease-out,
+    translate var(--lp-motion-hover-duration) ease-out;
 }
 
 @keyframes lp-rise {
@@ -207,7 +213,9 @@
 .lp-reveal {
   --lp-reveal-transition: var(--lp-motion-reveal-duration) var(--lp-motion-reveal-ease) var(--lp-reveal-delay, 0ms);
   opacity: 0;
-  transition: opacity var(--lp-reveal-transition);
+  transition:
+    opacity var(--lp-reveal-transition),
+    var(--lp-hover-transitions);
 }
 
 .lp-reveal.lp-revealed {
@@ -234,7 +242,8 @@
 :is(.lp-reveal, .lp-reveal *):is(.lp-reveal-up, .lp-reveal-left, .lp-reveal-right, .lp-reveal-drop, .lp-reveal-rise) {
   transition:
     opacity var(--lp-reveal-transition),
-    transform var(--lp-reveal-transition);
+    transform var(--lp-reveal-transition),
+    var(--lp-hover-transitions);
 }
 
 .lp-reveal:not(.lp-revealed):is(.lp-reveal-up),
@@ -268,4 +277,45 @@
 
 .group:hover .lp-hover-zoom img {
   scale: var(--lp-hover-zoom, 1.06);
+}
+
+/*
+ * Al pasar el mouse sobre un elemento de una lista con lp-dim-group, los demás lp-dim-item se apagan un poco.
+ * Va en un elemento distinto al de la entrada, para no mezclar sus tiempos.
+ */
+.lp-dim-item {
+  transition:
+    opacity var(--lp-motion-hover-duration) ease-out,
+    var(--lp-hover-transitions);
+}
+
+.lp-dim-group:has(.lp-dim-item:hover) .lp-dim-item:not(:hover) {
+  opacity: 0.7;
+}
+
+/* Brillo de vidrio que recorre el elemento de izquierda a derecha, una y otra vez. El elemento debe recortar su contenido. */
+@keyframes lp-shine {
+  from {
+    transform: translateX(-200%) skewX(-20deg);
+  }
+  60%,
+  to {
+    transform: translateX(800%) skewX(-20deg);
+  }
+}
+
+.lp-shine::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 14%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--lp-color-primary) 22%, transparent),
+    transparent
+  );
+  animation: lp-shine var(--lp-motion-shine-duration) ease-in-out infinite;
+  pointer-events: none;
 }

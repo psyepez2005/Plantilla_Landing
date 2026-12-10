@@ -116,6 +116,7 @@ export class RevealItems {
 /**
  * Vuelve a reproducir las animaciones CSS del elemento cada vez que cambia el valor indicado,
  * por ejemplo al pasar al siguiente testimonio. El elemento no se vuelve a crear, así no se pierde el foco.
+ * Si el nuevo valor es null o false no se reproduce: sirve para animar solo el slide que entra y no el que sale.
  */
 @Directive({ selector: '[appReplayAnimation]' })
 export class ReplayAnimation {
@@ -127,7 +128,7 @@ export class ReplayAnimation {
     let first = true;
     effect(() => {
       const value = this.trigger();
-      if (!first && value !== previous) {
+      if (!first && value !== previous && value !== null && value !== false) {
         for (const animation of element.getAnimations()) {
           animation.cancel();
           animation.play();

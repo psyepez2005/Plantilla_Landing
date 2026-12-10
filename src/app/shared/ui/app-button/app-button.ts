@@ -4,7 +4,7 @@ export type AppButtonVariant = 'primary' | 'outline-light' | 'outline-dark';
 
 const VARIANT_CLASSES: Record<AppButtonVariant, string> = {
   primary: 'border-primary bg-primary text-on-dark hover:border-primary-dark hover:bg-primary-dark',
-  'outline-light': 'border-on-dark text-on-dark hover:bg-on-dark/10',
+  'outline-light': 'border-on-dark text-on-dark hover:bg-on-dark hover:text-ink',
   'outline-dark': 'border-ink text-ink hover:bg-ink/5',
 };
 

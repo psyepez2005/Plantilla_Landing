@@ -4,7 +4,7 @@ import { AppButton, AppButtonVariant } from '../../../../shared/ui/app-button/ap
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { CarouselController } from '../../../../shared/ui/carousel/carousel-controller';
 import { Icon } from '../../../../shared/ui/icon/icon';
-import { Reveal } from '../../../../shared/ui/reveal/reveal';
+import { Reveal, ReplayAnimation } from '../../../../shared/ui/reveal/reveal';
 
 /**
  * Portada con imágenes que van cambiando.
@@ -13,7 +13,7 @@ import { Reveal } from '../../../../shared/ui/reveal/reveal';
  */
 @Component({
   selector: 'app-hero-section',
-  imports: [AppButton, AppImage, Icon, Reveal],
+  imports: [AppButton, AppImage, Icon, Reveal, ReplayAnimation],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero-section.html',
   host: { class: 'block' },
