@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input, numberAttribute } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterNextRender, effect, inject, input, numberAttribute } from '@angular/core';
 
 /** Espera entre un elemento y el siguiente cuando aparecen juntos. */
 const STAGGER_MS = 120;
@@ -68,12 +68,20 @@ export class Reveal {
 }
 
 /**
+ * Cómo entra cada hijo de una lista:
+ * up sube, alternate llega desde la izquierda y la derecha alternando,
+ * none no se mueve y solo anima lo que tenga adentro con lp-reveal-rise.
+ */
+export type RevealItemsEffect = 'up' | 'alternate' | 'none';
+
+/**
  * Hace aparecer, uno tras otro, los elementos hijos de una lista cuando entran en la pantalla.
- * Cada hijo sube y aparece. La espera se calcula según cuántos entran juntos, así que sirve para listas de cualquier tamaño.
+ * La espera se calcula según cuántos entran juntos, así que sirve para listas de cualquier tamaño.
  */
 @Directive({ selector: '[appRevealItems]' })
 export class RevealItems {
   readonly first = input(0, { alias: 'appRevealItems', transform: (value: unknown) => numberAttribute(value, 0) });
+  readonly effect = input<RevealItemsEffect>('up', { alias: 'revealEffect' });
 
   constructor() {
     const container = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -84,12 +92,49 @@ export class RevealItems {
       return;
     }
     afterNextRender(() => {
-      for (const child of Array.from(container.children)) {
+      Array.from(container.children).forEach((child, index) => {
         if (child instanceof HTMLElement) {
-          child.classList.add('lp-reveal', 'lp-reveal-up');
+          child.classList.add('lp-reveal', this.effectClass(index));
           observer.observe(child);
         }
+      });
+    });
+  }
+
+  private effectClass(index: number): string {
+    switch (this.effect()) {
+      case 'alternate':
+        return index % 2 === 0 ? 'lp-reveal-left' : 'lp-reveal-right';
+      case 'none':
+        return 'lp-reveal-trigger';
+      default:
+        return 'lp-reveal-up';
+    }
+  }
+}
+
+/**
+ * Vuelve a reproducir las animaciones CSS del elemento cada vez que cambia el valor indicado,
+ * por ejemplo al pasar al siguiente testimonio. El elemento no se vuelve a crear, así no se pierde el foco.
+ */
+@Directive({ selector: '[appReplayAnimation]' })
+export class ReplayAnimation {
+  readonly trigger = input.required<unknown>({ alias: 'appReplayAnimation' });
+
+  constructor() {
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    let previous: unknown;
+    let first = true;
+    effect(() => {
+      const value = this.trigger();
+      if (!first && value !== previous) {
+        for (const animation of element.getAnimations()) {
+          animation.cancel();
+          animation.play();
+        }
       }
+      first = false;
+      previous = value;
     });
   }
 }

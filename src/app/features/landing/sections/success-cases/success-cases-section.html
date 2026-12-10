@@ -1,7 +1,7 @@
 @let titleId = anchorId() + '-title';
 @let cases = data().cases;
 
-<section [id]="anchorId()" class="bg-surface-alt py-14 md:py-20" [attr.aria-labelledby]="titleId">
+<section [id]="anchorId()" class="overflow-x-clip bg-surface-alt py-14 md:py-20" [attr.aria-labelledby]="titleId">
   <div class="container-lp flex flex-col gap-8 md:gap-12">
     <app-section-title appReveal [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
 
@@ -26,7 +26,7 @@
 
       @case ('v2') {
         <!-- v2 · Filas con número e imagen pequeña -->
-        <ul class="flex flex-col gap-4" appRevealItems="1">
+        <ul class="flex flex-col gap-4" appRevealItems="1" revealEffect="alternate">
           @for (item of cases; track $index) {
             <li
               class="grid gap-4 rounded-lg border border-line bg-surface p-5 md:grid-cols-[minmax(0,1fr)_200px] md:gap-x-7 md:px-8 lg:flex lg:items-center lg:py-5"

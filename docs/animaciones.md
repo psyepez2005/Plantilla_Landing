@@ -51,6 +51,10 @@ y luego las tarjetas pequeñas una por una.
 | Marquesina de clientes | La animación CSS que ya existía. Se ajustó la velocidad | 2 s por logo, unos 77 px por segundo en escritorio |
 | Entrada de Servicios | Directiva `appReveal` en `shared/ui/reveal`, con IntersectionObserver y clases CSS | 600 ms, `cubic-bezier(0.25, 1, 0.5, 1)`, 120 ms entre elementos |
 | Entrada del resto de secciones | Pedido después del Figma: la misma entrada de Servicios en Clientes, Casos de éxito, CTA, Sobre nosotros, Cifras, Equipo, Testimonios y Contacto. El título usa `appReveal` y las listas `appRevealItems`, que escalona a los hijos según cuántos entran juntos | Los mismos valores de Servicios. Solo la primera vez que entran en pantalla |
+| Casos de éxito v2 | Pedido después del Figma. El título sube y cada caso llega desde la izquierda o la derecha, alternando:  en  | Los mismos valores de la entrada, desplazamiento lateral de 60 px |
+| Cifras, todas las variantes | Pedido después del Figma. Solo los números aparecen y suben; íconos y textos quedan quietos:  y la clase  en el número | Los mismos valores de la entrada |
+| CTA v2 | Pedido después del Figma. El banner "cae" desde el frente: empieza más grande y se ajusta a su tamaño mientras aparece, con la clase  | scale 1.12 → 1, mismos tiempos de la entrada |
+| Cambio de testimonio | Pedido después del Figma. Cada vez que el carrusel cambia, el testimonio vuelve a aparecer y subir. La directiva  reinicia la animación CSS sin volver a crear el elemento, así los puntos no pierden el foco | 600 ms, ; en v2 el segundo testimonio espera 120 ms |
 | Hover de tarjetas de Servicios v1 | Transición CSS en la imagen y en el color del título | Grande: scale 1.062. Pequeña: scale 1.118. 250 ms, ease-out |
 | Cambio de variante con el botón temporal | Directiva `appVariantFade` en `shared/ui/variant-switcher`, TEMPORAL | Fade de 200 ms con la Web Animations API |
 

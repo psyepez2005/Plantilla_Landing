@@ -45,11 +45,11 @@ import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
         </section>
       }
       @case ('v2') {
-        <section [id]="anchorId()" class="bg-surface-alt py-10 md:py-20" [attr.aria-labelledby]="titleId">
+        <section [id]="anchorId()" class="overflow-x-clip bg-surface-alt py-10 md:py-20" [attr.aria-labelledby]="titleId">
           <div class="container-lp">
             <div
               appReveal
-              class="lp-reveal-up relative flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-surface-dark px-6 py-10 md:flex-row md:items-center md:gap-8 md:px-16 md:py-12"
+              class="lp-reveal-drop relative flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-surface-dark px-6 py-10 md:flex-row md:items-center md:gap-8 md:px-16 md:py-12"
             >
               @if (bg?.url) {
                 <app-image class="absolute inset-0 opacity-25" [src]="bg?.url" [alt]="bg?.alt ?? ''" />

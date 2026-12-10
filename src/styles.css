@@ -167,6 +167,7 @@
   --lp-motion-reveal-duration: 600ms;
   --lp-motion-reveal-ease: cubic-bezier(0.25, 1, 0.5, 1);
   --lp-motion-reveal-distance: 60px;
+  --lp-motion-drop-scale: 1.12;
 }
 
 @keyframes lp-rise {
@@ -191,9 +192,17 @@
   animation: lp-fade var(--lp-motion-load-duration) ease-out var(--lp-motion-load-delay) both;
 }
 
+/* Entrada de un elemento que se vuelve a crear, como cada testimonio al cambiar. Se repite cada vez que aparece. */
+@utility animate-slide-in {
+  animation: lp-rise var(--lp-motion-reveal-duration) var(--lp-motion-reveal-ease) both;
+}
+
 /*
  * Entrada al aparecer en pantalla. Las directivas appReveal y appRevealItems agregan lp-reveal y, al verse, lp-revealed.
- * lp-reveal-up sube el elemento y lp-reveal-zoom acerca su imagen. Pueden ir en el mismo elemento o dentro.
+ * Cómo entra, en el mismo elemento o en uno de adentro:
+ * lp-reveal-up sube, lp-reveal-left y lp-reveal-right llegan desde un lado,
+ * lp-reveal-drop cae hacia la pantalla desde el frente, lp-reveal-rise aparece y sube,
+ * y lp-reveal-zoom aleja su imagen.
  */
 .lp-reveal {
   --lp-reveal-transition: var(--lp-motion-reveal-duration) var(--lp-motion-reveal-ease) var(--lp-reveal-delay, 0ms);
@@ -205,31 +214,48 @@
   opacity: 1;
 }
 
-.lp-reveal.lp-reveal-up,
-.lp-reveal .lp-reveal-up {
-  transform: translateY(var(--lp-motion-reveal-distance));
+/* lp-reveal-trigger no oculta el elemento: solo espera a que se vea para animar lo de adentro. */
+.lp-reveal.lp-reveal-trigger {
+  opacity: 1;
+}
+
+.lp-reveal:not(.lp-revealed) :is(.animate-load-rise, .animate-load-fade, .animate-slide-in) {
+  animation-play-state: paused;
+}
+
+.lp-reveal .lp-reveal-rise {
+  opacity: 0;
+}
+
+.lp-revealed .lp-reveal-rise {
+  opacity: 1;
+}
+
+:is(.lp-reveal, .lp-reveal *):is(.lp-reveal-up, .lp-reveal-left, .lp-reveal-right, .lp-reveal-drop, .lp-reveal-rise) {
   transition:
     opacity var(--lp-reveal-transition),
     transform var(--lp-reveal-transition);
 }
 
-.lp-reveal .lp-reveal-zoom img {
+.lp-reveal:not(.lp-revealed):is(.lp-reveal-up),
+.lp-reveal:not(.lp-revealed) :is(.lp-reveal-up, .lp-reveal-rise) {
+  transform: translateY(var(--lp-motion-reveal-distance));
+}
+
+.lp-reveal:not(.lp-revealed).lp-reveal-left {
+  transform: translateX(calc(-1 * var(--lp-motion-reveal-distance)));
+}
+
+.lp-reveal:not(.lp-revealed).lp-reveal-right {
+  transform: translateX(var(--lp-motion-reveal-distance));
+}
+
+.lp-reveal:not(.lp-revealed).lp-reveal-drop {
+  transform: scale(var(--lp-motion-drop-scale));
+}
+
+.lp-reveal:not(.lp-revealed) .lp-reveal-zoom img {
   transform: scale(1.157);
-}
-
-/* lp-reveal-trigger no oculta el elemento: solo espera a que se vea para iniciar las animaciones de carga de adentro. */
-.lp-reveal.lp-reveal-trigger {
-  opacity: 1;
-}
-
-.lp-reveal:not(.lp-revealed) :is(.animate-load-rise, .animate-load-fade) {
-  animation-play-state: paused;
-}
-
-.lp-revealed.lp-reveal-up,
-.lp-revealed .lp-reveal-up,
-.lp-revealed .lp-reveal-zoom img {
-  transform: none;
 }
 
 /* Acercamiento de la imagen al pasar el mouse sobre una tarjeta con la clase group. */

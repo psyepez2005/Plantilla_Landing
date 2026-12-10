@@ -16,7 +16,7 @@
 
     <div
       appReveal="1"
-      class="lp-reveal-up flex flex-col gap-8 md:gap-12"
+      class="lp-reveal-trigger flex flex-col gap-8 md:gap-12"
       aria-roledescription="carousel"
       [attr.aria-label]="data().title"
       (keydown.arrowleft)="carousel.previous()"
@@ -26,7 +26,8 @@
         @case ('v1') {
           @if (current(); as item) {
             <figure
-              class="flex flex-col items-center gap-6 rounded-lg bg-surface px-6 pt-10 pb-8 text-center shadow-[0_12px_32px_rgba(0,0,0,0.08)] md:px-20 md:pt-14 md:pb-12"
+              [appReplayAnimation]="carousel.index()"
+              class="animate-slide-in flex flex-col items-center gap-6 rounded-lg bg-surface px-6 pt-10 pb-8 text-center shadow-[0_12px_32px_rgba(0,0,0,0.08)] md:px-20 md:pt-14 md:pb-12"
               role="group"
               aria-roledescription="slide"
               [attr.aria-label]="carousel.index() + 1 + ' / ' + items.length"
@@ -53,7 +54,9 @@
           <div class="grid gap-6 md:grid-cols-2 md:gap-10" [attr.aria-live]="liveMode">
             @for (item of pair(); track $index) {
               <figure
-                class="flex flex-col justify-between gap-5 rounded-lg bg-surface p-6"
+                [appReplayAnimation]="carousel.index()"
+                class="animate-slide-in flex flex-col justify-between gap-5 rounded-lg bg-surface p-6"
+                [style.animation-delay.ms]="$index * staggerMs"
                 [class]="$index > 0 ? 'max-md:hidden' : ''"
                 role="group"
                 aria-roledescription="slide"
