@@ -32,9 +32,16 @@ los diseños mientras el SetPanel no existe.
 - Para ocultarlo: `showVariantSwitcher: false` en `src/environments/environment.ts`.
 - Para eliminarlo del todo: borra `src/app/shared/ui/variant-switcher/`,
   `src/app/core/services/variant-state.service.ts` y los usos marcados con
-  `// TEMPORAL: eliminar cuando el SetPanel configure el layout` (solo en `landing.page.ts`/`.html`).
+  `// TEMPORAL: eliminar cuando el SetPanel configure el layout` (solo en `landing.page.ts`/`.html`). Eso incluye
+  el fundido `appVariantFade`, que vive en la misma carpeta.
 
 El catálogo de variantes está en `docs/variantes.md`.
+
+## Animaciones
+
+Las animaciones salen del frame `Motion` del Figma y están descritas en `docs/animaciones.md`: entrada del hero,
+marquesina de clientes, aparición de Servicios al hacer scroll con la directiva `appReveal` y hover de sus tarjetas.
+Son CSS, solo mueven `transform` y `opacity`, y se desactivan con `prefers-reduced-motion`.
 
 ## Estructura
 

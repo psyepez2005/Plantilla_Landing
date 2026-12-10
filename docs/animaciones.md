@@ -49,9 +49,9 @@ y luego las tarjetas pequeñas una por una.
 |---|---|---|
 | Entrada del hero | `@keyframes lp-rise` y `lp-fade` en CSS. Se aplica al texto, botones e imagen de cada slide, en las dos variantes del hero | 250 ms, ease-out, 100 ms de espera. Botones: 80 px, con fade |
 | Marquesina de clientes | La animación CSS que ya existía. Se ajustó la velocidad | 2 s por logo, unos 77 px por segundo en escritorio |
-| Entrada de Servicios | Directiva `appReveal` con IntersectionObserver y clases CSS | 600 ms, `cubic-bezier(0.25, 1, 0.5, 1)`, 120 ms entre elementos |
+| Entrada de Servicios | Directiva `appReveal` en `shared/ui/reveal`, con IntersectionObserver y clases CSS | 600 ms, `cubic-bezier(0.25, 1, 0.5, 1)`, 120 ms entre elementos |
 | Hover de tarjetas de Servicios v1 | Transición CSS en la imagen y en el color del título | Grande: scale 1.062. Pequeña: scale 1.118. 250 ms, ease-out |
-| Cambio de variante con el botón temporal | Directiva `appVariantFade`, TEMPORAL | Fade de 200 ms con la Web Animations API |
+| Cambio de variante con el botón temporal | Directiva `appVariantFade` en `shared/ui/variant-switcher`, TEMPORAL | Fade de 200 ms con la Web Animations API |
 
 Todas las animaciones mueven solo `transform`, `scale` u `opacity`. La única excepción es el color del
 título en el hover, que no provoca reflow.
@@ -81,7 +81,9 @@ visible.
 - **Servicios: disparador.** En Figma es "al entrar el mouse a la sección", que es como se simula el scroll en
   un prototipo. En la landing se dispara cuando la sección entra en la pantalla.
 - **Servicios: orden.** En Figma el título entra después de las tarjetas grandes. Aquí entra primero, en orden
-  de lectura. El título entero sube 60 px; en Figma el eyebrow solo aparece sin moverse.
+  de lectura. Igual que en Figma, el eyebrow solo aparece y el título además sube 60 px.
+- **Servicios en celular.** Las tarjetas que están dentro de un carrusel horizontal aparecen cuando se deslizan
+  hasta la pantalla, porque antes el carrusel las oculta.
 - **Servicios: otras variantes.** Las variantes de Figma corresponden a la v1. La misma entrada se aplicó a los
   elementos de v2 y v3, para que la sección se comporte igual con cualquier layout. Los hovers solo están en v1,
   que es donde los define el diseño.
