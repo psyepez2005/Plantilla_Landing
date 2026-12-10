@@ -1,13 +1,13 @@
 @let c = config();
 @let s = c.sections;
 
-<!-- TEMPORAL: los <app-variant-switcher> de este archivo se eliminan cuando el SetPanel configure el layout -->
+<!-- TEMPORAL: los <app-variant-switcher> y los [appVariantFade] de este archivo se eliminan cuando el SetPanel configure el layout -->
 <div class="relative">
   <app-navbar [company]="c.company" [items]="c.header.navItems" [ui]="c.ui" />
 
   <main>
     @if (s.hero.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('hero')">
         <app-hero-section [data]="s.hero.data" [layout]="layout('hero')" [anchorId]="s.hero.anchorId" [ui]="c.ui" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="hero" [current]="layout('hero')" [belowNavbar]="true" />
@@ -16,7 +16,7 @@
     }
 
     @if (s.clients.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('clients')">
         <app-clients-section [data]="s.clients.data" [layout]="layout('clients')" [anchorId]="s.clients.anchorId" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="clients" [current]="layout('clients')" />
@@ -25,7 +25,7 @@
     }
 
     @if (s.services.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('services')">
         <app-services-section
           [data]="s.services.data"
           [layout]="layout('services')"
@@ -39,7 +39,7 @@
     }
 
     @if (s.successCases.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('successCases')">
         <app-success-cases-section
           [data]="s.successCases.data"
           [layout]="layout('successCases')"
@@ -52,7 +52,7 @@
     }
 
     @if (s.cta.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('cta')">
         <app-cta-section [data]="s.cta.data" [layout]="layout('cta')" [anchorId]="s.cta.anchorId" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="cta" [current]="layout('cta')" />
@@ -61,7 +61,7 @@
     }
 
     @if (s.about.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('about')">
         <app-about-section [data]="s.about.data" [layout]="layout('about')" [anchorId]="s.about.anchorId" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="about" [current]="layout('about')" />
@@ -70,7 +70,7 @@
     }
 
     @if (s.stats.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('stats')">
         <app-stats-section [data]="s.stats.data" [layout]="layout('stats')" [anchorId]="s.stats.anchorId" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="stats" [current]="layout('stats')" />
@@ -79,7 +79,7 @@
     }
 
     @if (s.team.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('team')">
         <app-team-section [data]="s.team.data" [layout]="layout('team')" [anchorId]="s.team.anchorId" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="team" [current]="layout('team')" />
@@ -88,7 +88,7 @@
     }
 
     @if (s.testimonials.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('testimonials')">
         <app-testimonials-section
           [data]="s.testimonials.data"
           [layout]="layout('testimonials')"
@@ -102,7 +102,7 @@
     }
 
     @if (s.contact.enabled) {
-      <div class="relative">
+      <div class="relative" [appVariantFade]="layout('contact')">
         <app-contact-section [data]="s.contact.data" [layout]="layout('contact')" [anchorId]="s.contact.anchorId" />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="contact" [current]="layout('contact')" />

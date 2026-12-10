@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { environment } from '../../../environments/environment';
 import { LandingConfig, SectionKey, SectionLayout } from '../../core/models/landing-config.model';
 import { VariantStateService } from '../../core/services/variant-state.service';
+import { VariantFade } from '../../shared/ui/variant-switcher/variant-fade';
 import { VariantSwitcher } from '../../shared/ui/variant-switcher/variant-switcher';
 import { Footer } from './layout/footer/footer';
 import { Navbar } from './layout/navbar/navbar';
@@ -32,6 +33,7 @@ import { TestimonialsSection } from './sections/testimonials/testimonials-sectio
     TestimonialsSection,
     ContactSection,
     VariantSwitcher, // TEMPORAL: eliminar cuando el SetPanel configure el layout
+    VariantFade, // TEMPORAL: eliminar cuando el SetPanel configure el layout
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.page.html',
