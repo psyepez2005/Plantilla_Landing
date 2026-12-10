@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SectionLayout, TeamData } from '../../../../core/models/landing-config.model';
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
+import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 
 /**
@@ -11,7 +12,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
  */
 @Component({
   selector: 'app-team-section',
-  imports: [AppImage, SectionTitle],
+  imports: [AppImage, Reveal, RevealItems, SectionTitle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -19,11 +20,12 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
     @let members = data().members;
     <section [id]="anchorId()" class="bg-surface py-14 md:py-20" [attr.aria-labelledby]="titleId">
       <div class="container-lp flex flex-col gap-8 md:gap-12">
-        <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" align="center-md" />
+        <app-section-title appReveal [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" align="center-md" />
 
         @switch (layout()) {
           @case ('v1') {
             <ul
+              appRevealItems="1"
               class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
             >
               @for (member of members; track $index) {
@@ -38,7 +40,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
             </ul>
           }
           @case ('v2') {
-            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" appRevealItems="1">
               @for (member of members; track $index) {
                 <li class="flex flex-col items-center gap-3 rounded-lg border border-line bg-surface px-8 py-10 text-center">
                   <app-image class="size-[150px] rounded-full md:size-[182px]" [src]="member.photo.url" [alt]="member.photo.alt" />
@@ -49,7 +51,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
             </ul>
           }
           @case ('v3') {
-            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+            <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10" appRevealItems="1">
               @for (member of members; track $index) {
                 <li class="flex items-center gap-6">
                   <app-image class="size-20 shrink-0 rounded-full md:size-[104px]" [src]="member.photo.url" [alt]="member.photo.alt" />

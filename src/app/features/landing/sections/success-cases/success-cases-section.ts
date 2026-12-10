@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { SectionLayout, SuccessCasesData } from '../../../../core/models/landing-config.model';
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { CarouselController } from '../../../../shared/ui/carousel/carousel-controller';
+import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 
 /**
@@ -12,7 +13,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
  */
 @Component({
   selector: 'app-success-cases-section',
-  imports: [AppImage, SectionTitle],
+  imports: [AppImage, Reveal, RevealItems, SectionTitle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './success-cases-section.html',
   host: { class: 'block' },

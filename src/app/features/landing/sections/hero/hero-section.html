@@ -4,7 +4,8 @@
 
 <section
   [id]="anchorId()"
-  class="relative overflow-hidden"
+  class="lp-reveal-trigger relative overflow-hidden"
+  appReveal
   [class]="layout() === 'v1' ? 'h-[720px] bg-surface-dark md:h-[780px]' : 'bg-surface'"
   aria-roledescription="carousel"
   [attr.aria-label]="ui().carousel"

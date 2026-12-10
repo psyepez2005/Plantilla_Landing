@@ -47,9 +47,10 @@ y luego las tarjetas pequeñas una por una.
 
 | Animación | Implementación | Valores |
 |---|---|---|
-| Entrada del hero | `@keyframes lp-rise` y `lp-fade` en CSS. Se aplica al texto, botones e imagen de cada slide, en las dos variantes del hero | 250 ms, ease-out, 100 ms de espera. Botones: 80 px, con fade |
+| Entrada del hero | `@keyframes lp-rise` y `lp-fade` en CSS. Se aplica al texto, botones e imagen de cada slide, en las dos variantes del hero. Empieza cuando el hero se ve por primera vez: si la página se abre más abajo, espera a que se suba hasta él | 250 ms, ease-out, 100 ms de espera. Botones: 80 px, con fade |
 | Marquesina de clientes | La animación CSS que ya existía. Se ajustó la velocidad | 2 s por logo, unos 77 px por segundo en escritorio |
 | Entrada de Servicios | Directiva `appReveal` en `shared/ui/reveal`, con IntersectionObserver y clases CSS | 600 ms, `cubic-bezier(0.25, 1, 0.5, 1)`, 120 ms entre elementos |
+| Entrada del resto de secciones | Pedido después del Figma: la misma entrada de Servicios en Clientes, Casos de éxito, CTA, Sobre nosotros, Cifras, Equipo, Testimonios y Contacto. El título usa `appReveal` y las listas `appRevealItems`, que escalona a los hijos según cuántos entran juntos | Los mismos valores de Servicios. Solo la primera vez que entran en pantalla |
 | Hover de tarjetas de Servicios v1 | Transición CSS en la imagen y en el color del título | Grande: scale 1.062. Pequeña: scale 1.118. 250 ms, ease-out |
 | Cambio de variante con el botón temporal | Directiva `appVariantFade` en `shared/ui/variant-switcher`, TEMPORAL | Fade de 200 ms con la Web Animations API |
 
@@ -91,6 +92,8 @@ visible.
   ease-out de la tarjeta pequeña.
 - **Hero: botones.** En Figma suben desde fuera de un contenedor recortado, sin cambiar su opacidad. Aquí suben
   80 px con un fade, para no recortar el contenido del hero ni sus anillos de foco.
+- **Otras secciones.** Figma solo define la entrada de Servicios. A pedido, se usa la misma en todas las secciones,
+  una sola vez. El mapa de Contacto solo aparece, sin subir.
 - **Hero: otros slides.** La entrada corre una sola vez al cargar. El cambio de slide conserva el fundido de
   700 ms que ya tenía el carrusel.
 - **Cambios de variante.** En Figma son instantáneos. No se implementó una animación final porque el layout lo

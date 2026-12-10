@@ -40,7 +40,8 @@ El catálogo de variantes está en `docs/variantes.md`.
 ## Animaciones
 
 Las animaciones salen del frame `Motion` del Figma y están descritas en `docs/animaciones.md`: entrada del hero,
-marquesina de clientes, aparición de Servicios al hacer scroll con la directiva `appReveal` y hover de sus tarjetas.
+marquesina de clientes, aparición de cada sección al hacer scroll con las directivas `appReveal` y `appRevealItems`,
+y hover de las tarjetas de Servicios.
 Son CSS, solo mueven `transform` y `opacity`, y se desactivan con `prefers-reduced-motion`.
 
 ## Estructura

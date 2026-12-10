@@ -182,7 +182,7 @@
   }
 }
 
-/* Entrada del hero al cargar la página. */
+/* Entrada del hero. Con appReveal y lp-reveal-trigger empieza cuando el hero se ve por primera vez. */
 @utility animate-load-rise {
   animation: lp-rise var(--lp-motion-load-duration) ease-out var(--lp-motion-load-delay) both;
 }
@@ -192,7 +192,7 @@
 }
 
 /*
- * Entrada al aparecer en pantalla. La directiva appReveal agrega lp-reveal y, al verse, lp-revealed.
+ * Entrada al aparecer en pantalla. Las directivas appReveal y appRevealItems agregan lp-reveal y, al verse, lp-revealed.
  * lp-reveal-up sube el elemento y lp-reveal-zoom acerca su imagen. Pueden ir en el mismo elemento o dentro.
  */
 .lp-reveal {
@@ -215,6 +215,15 @@
 
 .lp-reveal .lp-reveal-zoom img {
   transform: scale(1.157);
+}
+
+/* lp-reveal-trigger no oculta el elemento: solo espera a que se vea para iniciar las animaciones de carga de adentro. */
+.lp-reveal.lp-reveal-trigger {
+  opacity: 1;
+}
+
+.lp-reveal:not(.lp-revealed) :is(.animate-load-rise, .animate-load-fade) {
+  animation-play-state: paused;
 }
 
 .lp-revealed.lp-reveal-up,

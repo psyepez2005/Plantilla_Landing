@@ -4,6 +4,7 @@ import { SectionLayout, Testimonial, TestimonialsData, UiLabels } from '../../..
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { CarouselController } from '../../../../shared/ui/carousel/carousel-controller';
 import { Icon } from '../../../../shared/ui/icon/icon';
+import { Reveal } from '../../../../shared/ui/reveal/reveal';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 
 /**
@@ -13,7 +14,7 @@ import { SectionTitle } from '../../../../shared/ui/section-title/section-title'
  */
 @Component({
   selector: 'app-testimonials-section',
-  imports: [AppImage, Icon, NgTemplateOutlet, SectionTitle],
+  imports: [AppImage, Icon, NgTemplateOutlet, Reveal, SectionTitle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './testimonials-section.html',
   host: { class: 'block' },

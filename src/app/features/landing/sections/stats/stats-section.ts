@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SectionLayout, StatsData } from '../../../../core/models/landing-config.model';
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
+import { RevealItems } from '../../../../shared/ui/reveal/reveal';
 
 /**
  * Cifras de la empresa.
@@ -10,7 +11,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
  */
 @Component({
   selector: 'app-stats-section',
-  imports: [AppImage],
+  imports: [AppImage, RevealItems],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -18,7 +19,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
       <div class="container-lp">
         @switch (layout()) {
           @case ('v1') {
-            <dl class="grid grid-cols-2 lg:grid-cols-4">
+            <dl class="grid grid-cols-2 lg:grid-cols-4" appRevealItems>
               @for (stat of data().stats; track $index) {
                 <div
                   class="flex flex-col gap-2 border-line py-4 max-lg:px-2 max-lg:nth-[odd]:border-r max-lg:nth-[n+3]:border-t lg:items-center lg:border-l lg:py-5 lg:first:border-l-0"
@@ -33,7 +34,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
             </dl>
           }
           @case ('v2') {
-            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6" appRevealItems>
               @for (stat of data().stats; track $index) {
                 <div class="flex flex-col items-center gap-4 border border-line bg-surface px-4 pt-8 pb-6 text-center lg:h-[280px] lg:gap-6 lg:px-5 lg:pt-10 lg:pb-8">
                   <dt class="text-label-nav order-3 text-muted">{{ stat.label }}</dt>
@@ -46,7 +47,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
             </dl>
           }
           @case ('v3') {
-            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6" appRevealItems>
               @for (stat of data().stats; track $index) {
                 <div class="flex flex-col items-start gap-3.5 border border-line bg-surface p-5 lg:h-[214px] lg:p-7">
                   <dt class="text-label-nav order-3 text-muted">{{ stat.label }}</dt>

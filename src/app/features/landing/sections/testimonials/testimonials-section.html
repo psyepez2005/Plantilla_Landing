@@ -12,10 +12,11 @@
   (focusout)="carousel.resume()"
 >
   <div class="container-lp flex flex-col gap-8 md:gap-12">
-    <app-section-title mode="lined" [title]="data().title" [headingId]="titleId" />
+    <app-section-title appReveal mode="lined" [title]="data().title" [headingId]="titleId" />
 
     <div
-      class="flex flex-col gap-8 md:gap-12"
+      appReveal="1"
+      class="lp-reveal-up flex flex-col gap-8 md:gap-12"
       aria-roledescription="carousel"
       [attr.aria-label]="data().title"
       (keydown.arrowleft)="carousel.previous()"

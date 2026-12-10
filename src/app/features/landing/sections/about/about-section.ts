@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { AboutData, SectionLayout, TextBlock } from '../../../../core/models/landing-config.model';
+import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 import { TextBlockCard } from './text-block-card';
 
@@ -12,7 +13,7 @@ import { TextBlockCard } from './text-block-card';
  */
 @Component({
   selector: 'app-about-section',
-  imports: [SectionTitle, TextBlockCard],
+  imports: [Reveal, RevealItems, SectionTitle, TextBlockCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -22,11 +23,11 @@ import { TextBlockCard } from './text-block-card';
         @switch (layout()) {
           @case ('v1') {
             <div class="flex flex-col gap-8 md:gap-12">
-              <div class="flex flex-col gap-4 md:items-center md:gap-6 md:text-center">
+              <div class="lp-reveal-up flex flex-col gap-4 md:items-center md:gap-6 md:text-center" appReveal>
                 <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" align="center-md" />
                 <p class="text-base leading-[26px] text-body md:max-w-[700px]">{{ data().description }}</p>
               </div>
-              <ul class="grid gap-6 md:grid-cols-2 md:gap-12">
+              <ul class="grid gap-6 md:grid-cols-2 md:gap-12" appRevealItems="1">
                 @for (block of data().textBlocks; track $index) {
                   <li><app-text-block-card [block]="block" /></li>
                 }
@@ -35,11 +36,11 @@ import { TextBlockCard } from './text-block-card';
           }
           @case ('v2') {
             <div class="flex flex-col gap-8 md:flex-row md:items-center md:gap-12">
-              <div class="flex flex-1 flex-col gap-4 md:gap-6">
+              <div class="lp-reveal-up flex flex-1 flex-col gap-4 md:gap-6" appReveal>
                 <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
                 <p class="text-base leading-[26px] text-body">{{ data().description }}</p>
               </div>
-              <ul class="flex flex-1 flex-col gap-6 md:gap-12">
+              <ul class="flex flex-1 flex-col gap-6 md:gap-12" appRevealItems="1">
                 @for (block of data().textBlocks; track $index) {
                   <li><app-text-block-card [block]="block" /></li>
                 }
@@ -48,8 +49,8 @@ import { TextBlockCard } from './text-block-card';
           }
           @case ('v3') {
             <div class="flex flex-col gap-8 md:gap-12">
-              <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
-              <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+              <app-section-title appReveal [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
+              <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-12" appRevealItems="1">
                 @for (block of threeColumns(); track $index) {
                   <li><app-text-block-card [block]="block" /></li>
                 }
@@ -58,12 +59,12 @@ import { TextBlockCard } from './text-block-card';
           }
           @case ('v4') {
             <div class="flex flex-col-reverse gap-8 md:flex-row md:items-center md:gap-12">
-              <ul class="flex flex-1 flex-col gap-6 md:gap-12">
+              <ul class="flex flex-1 flex-col gap-6 md:gap-12" appRevealItems="1">
                 @for (block of data().textBlocks; track $index) {
                   <li><app-text-block-card [block]="block" /></li>
                 }
               </ul>
-              <div class="flex flex-1 flex-col gap-4 md:gap-6">
+              <div class="lp-reveal-up flex flex-1 flex-col gap-4 md:gap-6" appReveal>
                 <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
                 <p class="text-base leading-[26px] text-body">{{ data().description }}</p>
               </div>

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ClientsData, SectionLayout } from '../../../../core/models/landing-config.model';
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
+import { Reveal } from '../../../../shared/ui/reveal/reveal';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 
 /**
@@ -15,17 +16,17 @@ const SECONDS_PER_LOGO = 2;
  */
 @Component({
   selector: 'app-clients-section',
-  imports: [AppImage, SectionTitle],
+  imports: [AppImage, Reveal, SectionTitle],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
     <section [id]="anchorId()" class="bg-surface-alt py-10 md:py-16" [attr.aria-labelledby]="anchorId() + '-title'">
       <div class="container-lp flex flex-col gap-6">
-        <app-section-title mode="lined" [title]="data().title" [headingId]="anchorId() + '-title'" />
+        <app-section-title appReveal mode="lined" [title]="data().title" [headingId]="anchorId() + '-title'" />
 
         @switch (layout()) {
           @case ('v1') {
-            <div class="group overflow-hidden motion-reduce:overflow-x-auto">
+            <div class="group lp-reveal-up overflow-hidden motion-reduce:overflow-x-auto" appReveal="1">
               <div
                 class="flex w-max animate-[lp-marquee_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none"
                 [style.animation-duration.s]="duration()"

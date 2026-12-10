@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CtaData, LinkButton, SectionLayout } from '../../../../core/models/landing-config.model';
 import { AppButton, AppButtonVariant } from '../../../../shared/ui/app-button/app-button';
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
+import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
 
 /**
  * Llamado a la acción.
@@ -10,7 +11,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
  */
 @Component({
   selector: 'app-cta-section',
-  imports: [AppButton, AppImage],
+  imports: [AppButton, AppImage, Reveal, RevealItems],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -26,7 +27,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
           @if (bg?.url) {
             <app-image class="absolute inset-0 opacity-25" [src]="bg?.url" [alt]="bg?.alt ?? ''" />
           }
-          <div class="relative mx-auto flex max-w-[1200px] flex-col items-center gap-6 text-center md:gap-8">
+          <div class="relative mx-auto flex max-w-[1200px] flex-col items-center gap-6 text-center md:gap-8" appRevealItems>
             <h2 [id]="titleId" class="font-heading text-[28px] leading-9 font-bold text-on-dark md:text-[40px] md:leading-12">
               {{ data().title }}
             </h2>
@@ -47,7 +48,8 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
         <section [id]="anchorId()" class="bg-surface-alt py-10 md:py-20" [attr.aria-labelledby]="titleId">
           <div class="container-lp">
             <div
-              class="relative flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-surface-dark px-6 py-10 md:flex-row md:items-center md:gap-8 md:px-16 md:py-12"
+              appReveal
+              class="lp-reveal-up relative flex flex-col items-start gap-6 overflow-hidden rounded-xl bg-surface-dark px-6 py-10 md:flex-row md:items-center md:gap-8 md:px-16 md:py-12"
             >
               @if (bg?.url) {
                 <app-image class="absolute inset-0 opacity-25" [src]="bg?.url" [alt]="bg?.alt ?? ''" />
