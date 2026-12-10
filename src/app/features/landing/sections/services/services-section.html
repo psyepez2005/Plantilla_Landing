@@ -2,7 +2,7 @@
 
 <section [id]="anchorId()" class="bg-surface py-14 md:py-24" [attr.aria-labelledby]="titleId">
   <div class="container-lp flex flex-col gap-8 md:gap-12">
-    <app-section-title [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
+    <app-section-title appReveal [eyebrow]="data().eyebrow" [title]="data().title" [headingId]="titleId" />
 
     @switch (layout()) {
       @case ('v1') {
@@ -10,10 +10,11 @@
         <div class="flex flex-col gap-8 md:gap-10">
           <ul class="grid gap-8 md:grid-cols-2 md:gap-10">
             @for (item of featured(); track $index) {
-              <li class="flex flex-col">
-                <app-image class="h-[214px] w-full rounded-lg md:h-[290px]" [src]="item.image.url" [alt]="item.image.alt" />
+              <li class="group lp-reveal-up flex flex-col" [appReveal]="$index + 1">
+                <app-image
+                  class="lp-hover-zoom h-[214px] w-full rounded-lg [--lp-hover-zoom:1.062] md:h-[290px]" [src]="item.image.url" [alt]="item.image.alt" />
                 <div class="flex flex-col gap-1 py-4 text-ink">
-                  <h3 class="font-heading text-xl leading-7 font-bold uppercase md:text-2xl md:leading-8">{{ item.title }}</h3>
+                  <h3 class="font-heading text-xl leading-7 font-bold uppercase transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary md:text-2xl md:leading-8">{{ item.title }}</h3>
                   <p class="text-base leading-[26px]">{{ item.description }}</p>
                 </div>
               </li>
@@ -24,10 +25,16 @@
               class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0"
             >
               @for (item of rest(); track $index) {
-                <li class="flex w-[72%] shrink-0 snap-start flex-col sm:w-[45%] md:w-auto">
-                  <app-image class="h-[164px] w-full rounded-md md:h-[254px]" [src]="item.image.url" [alt]="item.image.alt" />
-                  <div class="flex flex-col gap-1 py-4 text-ink">
-                    <h3 class="text-base leading-[26px] font-semibold uppercase md:text-lg">{{ item.title }}</h3>
+                <li
+                  class="group flex w-[72%] shrink-0 snap-start flex-col sm:w-[45%] md:w-auto"
+                  [appReveal]="$index + 1 + featured().length"
+                >
+                  <app-image
+                    class="lp-reveal-zoom lp-hover-zoom h-[164px] w-full rounded-md [--lp-hover-zoom:1.118] md:h-[254px]" [src]="item.image.url" [alt]="item.image.alt" />
+                  <div class="lp-reveal-up flex flex-col gap-1 py-4 text-ink">
+                    <h3
+                      class="text-base leading-[26px] font-semibold uppercase transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary md:text-lg"
+                    >{{ item.title }}</h3>
                     <p class="line-clamp-4 text-base leading-[26px] md:line-clamp-3">{{ item.description }}</p>
                   </div>
                 </li>
@@ -45,33 +52,33 @@
             <div class="flex flex-col gap-5 lg:col-span-8">
               <div class="grid gap-5 sm:grid-cols-12">
                 @if (i[0]; as item) {
-                  <div class="sm:col-span-7 lg:col-span-8">
+                  <div class="lp-reveal-up sm:col-span-7 lg:col-span-8" appReveal="1">
                     <app-service-bento-card [item]="item" imageClass="h-[200px]" bodyClass="px-6 py-8" />
                   </div>
                 }
                 @if (i[2]; as item) {
-                  <div class="sm:col-span-5 lg:col-span-4">
+                  <div class="lp-reveal-up sm:col-span-5 lg:col-span-4" appReveal="3">
                     <app-service-bento-card [item]="item" imageClass="h-[200px]" bodyClass="p-5" />
                   </div>
                 }
               </div>
               @if (i[4]; as item) {
-                <app-service-bento-card [item]="item" imageClass="h-[220px] md:h-[320px]" bodyClass="p-6 md:p-7" />
+                <app-service-bento-card class="lp-reveal-up" appReveal="5" [item]="item" imageClass="h-[220px] md:h-[320px]" bodyClass="p-6 md:p-7" />
               }
             </div>
             <div class="grid gap-5 sm:grid-cols-2 lg:col-span-4 lg:flex lg:flex-col">
               @if (i[1]; as item) {
-                <app-service-bento-card [item]="item" imageClass="h-[200px] lg:h-[340px]" bodyClass="p-6" />
+                <app-service-bento-card class="lp-reveal-up" appReveal="2" [item]="item" imageClass="h-[200px] lg:h-[340px]" bodyClass="p-6" />
               }
               @if (i[3]; as item) {
-                <app-service-bento-card [item]="item" imageClass="h-[200px] lg:h-[160px]" bodyClass="p-5" />
+                <app-service-bento-card class="lp-reveal-up" appReveal="4" [item]="item" imageClass="h-[200px] lg:h-[160px]" bodyClass="p-5" />
               }
             </div>
           </div>
           @if (overflow().length) {
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               @for (item of overflow(); track $index) {
-                <app-service-bento-card [item]="item" imageClass="h-[200px]" bodyClass="p-5" />
+                <app-service-bento-card class="lp-reveal-up" [appReveal]="$index + 1" [item]="item" imageClass="h-[200px]" bodyClass="p-5" />
               }
             </div>
           }
@@ -84,7 +91,8 @@
         @let panelId = anchorId() + '-panel';
         @if (selected(); as item) {
           <div
-            class="flex flex-col gap-6 md:flex-row md:items-center md:gap-14"
+            class="lp-reveal-up flex flex-col gap-6 md:flex-row md:items-center md:gap-14"
+            appReveal="1"
             role="tabpanel"
             [id]="panelId"
             [attr.aria-labelledby]="tabsId + '-' + selector.index()"
@@ -103,7 +111,7 @@
             </div>
           </div>
         }
-        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="lp-reveal-up flex flex-col gap-4 md:flex-row md:items-center md:justify-between" appReveal="2">
           <div class="flex flex-wrap items-center gap-2 md:gap-3" role="tablist" (keydown)="onTabKeydown($event)">
             @for (item of items(); track $index) {
               @let active = $index === selector.index();

@@ -23,7 +23,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         @if (eyebrow()) {
           <p class="text-eyebrow text-accent">{{ eyebrow() }}</p>
         }
-        <h2 class="text-section-title text-heading" [id]="headingId()">{{ title() }}</h2>
+        <h2 class="lp-reveal-up text-section-title text-heading" [id]="headingId()">{{ title() }}</h2>
       </div>
     }
   `,

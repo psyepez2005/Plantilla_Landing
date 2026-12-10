@@ -3,6 +3,7 @@ import { SectionLayout, ServicesData, UiLabels } from '../../../../core/models/l
 import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { CarouselController } from '../../../../shared/ui/carousel/carousel-controller';
 import { Icon } from '../../../../shared/ui/icon/icon';
+import { Reveal } from '../../../../shared/ui/reveal/reveal';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 import { ServiceBentoCard } from './service-bento-card';
 
@@ -14,7 +15,7 @@ import { ServiceBentoCard } from './service-bento-card';
  */
 @Component({
   selector: 'app-services-section',
-  imports: [AppImage, Icon, SectionTitle, ServiceBentoCard],
+  imports: [AppImage, Icon, Reveal, SectionTitle, ServiceBentoCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './services-section.html',
   host: { class: 'block' },
