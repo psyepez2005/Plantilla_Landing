@@ -1,0 +1,109 @@
+# Animaciones
+
+Fuente: frame `Motion` de la página `Propuesta` del Figma, nodo `375:5860`. El diseño base sigue siendo
+`FINAL - Landing - Desktop (1440)`, nodo `165:3765`.
+
+## Cómo está hecho en Figma
+
+`get_motion_context` no devuelve animaciones con keyframes: el frame `Motion` no tiene ninguna. Todo el
+movimiento está hecho con **interacciones de prototipo** entre variantes de componentes, que se leyeron con
+`get_interaction_context`. Las propiedades que cambian salen de comparar las variantes de origen y de destino.
+
+Hay 9 interacciones en el frame y otras dentro de los componentes:
+
+| Nodo | Disparador | Acción | Transición |
+|---|---|---|---|
+| Hero `382:6323` → `382:6325` | Al cargar, 100 ms | Cambiar variante | Smart animate, ease-out, 250 ms |
+| Clientes `151:1089` → `151:1116` → `151:1143` → vuelta | Al cargar, 15 ms | Cambiar variante, en bucle | Smart animate, `cubic-bezier(0, 0.01, 1, 0.99)`, 10 s cada paso |
+| Servicios `382:7706` → `382:7675` → `382:7644` → `382:7642` → `411:9117` → `411:8920` | Al entrar el mouse a la sección | Cadena de 5 cambios de variante | Ver abajo |
+| Tarjeta grande de servicio `411:8116` → `411:8119` | Hover | Cambiar variante | No soportada por la API |
+| Tarjeta pequeña de servicio `411:8997` → `411:8999` | Hover | Cambiar variante | Smart animate, ease-out, 250 ms |
+| Casos, CTA, Sobre nosotros, Cifras, Equipo, Testimonios | Clic | Cambiar variante de layout | Instantánea |
+
+En la cadena de Servicios, la API solo informa el paso `382:7642` → `411:9117`: 100 ms con
+`cubic-bezier(0.25, 1, 0.5, 1)`. El último paso es instantáneo y los tres primeros aparecen como no soportados,
+sin duración ni curva.
+
+## Inventario
+
+| Elemento | Sección | Disparador | Propiedades | Duración | Easing | Delay |
+|---|---|---|---|---|---|---|
+| Imagen de fondo | Hero | Carga | opacity 0 → 1 | 250 ms | ease-out | 100 ms |
+| Título | Hero | Carga | opacity 0 → 1, translateY 60 px → 0 | 250 ms | ease-out | 100 ms |
+| Subtítulo | Hero | Carga | opacity 0 → 1, translateY 60 px → 0 | 250 ms | ease-out | 100 ms |
+| Botones | Hero | Carga | translateY 80 px → 0, entran desde un recorte | 250 ms | ease-out | 100 ms |
+| Fila de logos | Clientes | Carga, en bucle | translateX, unos 79 px por segundo: 790 px en 10 s | continuo | casi lineal: `cubic-bezier(0, 0.01, 1, 0.99)` | 15 ms |
+| Título de sección | Servicios | Entrar a la vista | eyebrow opacity 0 → 1; título opacity 0 → 1 y translateY 60 px → 0 | sin dato | sin dato | por orden |
+| Tarjetas grandes | Servicios | Entrar a la vista | opacity 0 → 1, translateY 60 px → 0; la segunda pasa por 40 px | sin dato | sin dato | por orden |
+| Tarjetas pequeñas | Servicios | Entrar a la vista | opacity 0 → 1; imagen scale 1.157 → 1; texto translateY 60 px → 0 | sin dato | sin dato | una por una |
+| Tarjeta grande | Servicios | Hover | imagen scale 1 → 1.062; título color ink → primary | sin dato | sin dato | 0 |
+| Tarjeta pequeña | Servicios | Hover | imagen scale 1 → 1.118; título color ink → primary | 250 ms | ease-out | 0 |
+| Cambio de layout | Casos, CTA, Sobre nosotros, Cifras, Equipo, Testimonios | Clic | cambia la distribución | instantáneo | — | — |
+
+En la cadena de Servicios, el orden de entrada es: primera tarjeta grande, segunda tarjeta grande, título,
+y luego las tarjetas pequeñas una por una.
+
+## Qué se implementó y cómo
+
+| Animación | Implementación | Valores |
+|---|---|---|
+| Entrada del hero | `@keyframes lp-rise` y `lp-fade` en CSS. Se aplica al texto, botones e imagen de cada slide, en las dos variantes del hero | 250 ms, ease-out, 100 ms de espera. Botones: 80 px, con fade |
+| Marquesina de clientes | La animación CSS que ya existía. Se ajustó la velocidad | 2 s por logo, unos 77 px por segundo en escritorio |
+| Entrada de Servicios | Directiva `appReveal` con IntersectionObserver y clases CSS | 600 ms, `cubic-bezier(0.25, 1, 0.5, 1)`, 120 ms entre elementos |
+| Hover de tarjetas de Servicios v1 | Transición CSS en la imagen y en el color del título | Grande: scale 1.062. Pequeña: scale 1.118. 250 ms, ease-out |
+| Cambio de variante con el botón temporal | Directiva `appVariantFade`, TEMPORAL | Fade de 200 ms con la Web Animations API |
+
+Todas las animaciones mueven solo `transform`, `scale` u `opacity`. La única excepción es el color del
+título en el hover, que no provoca reflow.
+
+Las constantes están en `src/styles.css` (`--lp-motion-*`). El orden escalonado se calcula por índice, así que
+funciona con cualquier cantidad de servicios. El delay deja de crecer a partir del sexto elemento.
+
+### Reduced motion
+
+- Con `prefers-reduced-motion: reduce`, `appReveal` no oculta nada y el contenido aparece directo.
+- La regla global de `styles.css` deja las animaciones y transiciones en 0.01 ms, así que el hero y los hovers
+  quedan en su estado final.
+- La marquesina ya se detenía y pasaba a desplazamiento manual.
+- El fade temporal de variantes no se ejecuta.
+
+### Sin JavaScript
+
+El estado oculto de `appReveal` lo agrega la directiva al iniciarse. Si el JavaScript no corre o no existe
+IntersectionObserver, el contenido queda visible. Las animaciones del hero son solo CSS y terminan en el estado
+visible.
+
+## Decisiones donde el Figma no alcanza
+
+- **Servicios: tiempos.** La API no expone la duración ni la curva de 3 de los 5 pasos. Se usó la única curva
+  conocida de la cadena, `cubic-bezier(0.25, 1, 0.5, 1)`, con 600 ms por elemento y 120 ms entre uno y otro.
+  Conviene que el diseñador lo confirme.
+- **Servicios: disparador.** En Figma es "al entrar el mouse a la sección", que es como se simula el scroll en
+  un prototipo. En la landing se dispara cuando la sección entra en la pantalla.
+- **Servicios: orden.** En Figma el título entra después de las tarjetas grandes. Aquí entra primero, en orden
+  de lectura. El título entero sube 60 px; en Figma el eyebrow solo aparece sin moverse.
+- **Servicios: otras variantes.** Las variantes de Figma corresponden a la v1. La misma entrada se aplicó a los
+  elementos de v2 y v3, para que la sección se comporte igual con cualquier layout. Los hovers solo están en v1,
+  que es donde los define el diseño.
+- **Servicios: tarjeta grande.** La transición del hover no se puede leer. Se usaron los mismos 250 ms con
+  ease-out de la tarjeta pequeña.
+- **Hero: botones.** En Figma suben desde fuera de un contenedor recortado, sin cambiar su opacidad. Aquí suben
+  80 px con un fade, para no recortar el contenido del hero ni sus anillos de foco.
+- **Hero: otros slides.** La entrada corre una sola vez al cargar. El cambio de slide conserva el fundido de
+  700 ms que ya tenía el carrusel.
+- **Cambios de variante.** En Figma son instantáneos. No se implementó una animación final porque el layout lo
+  elegirá el SetPanel. Solo hay un fade TEMPORAL de 200 ms al usar el botón de variantes.
+
+## Diferencias de layout entre `Motion` y `FINAL`
+
+Ninguna se aplicó: el layout de `FINAL` manda, y ninguna animación necesitaba estos cambios.
+
+| Diferencia | `Motion` | `FINAL` y la landing actual |
+|---|---|---|
+| Header | Fuera del cuerpo: 1060 × 80 px en x 192, y 28. Sugiere un header fijo, pero no tiene ninguna interacción ni animación | Flota sobre el hero y se va con el scroll |
+| Contenedor | 1064 px en x 188 para Cifras, Contacto y footer; el contenido del hero mide 1056 px | 1200 px |
+| Alto del hero | 770 px | 780 px |
+| Flechas del hero | Centradas en vertical, a 32 px de cada borde y fuera del contenedor de texto | Como en `FINAL` |
+| Sobre nosotros | Dos bloques: textos y cifras | Ya eran dos secciones: `about` y `stats` |
+| Servicios | Instancia de 1438 px en x 1. Las tarjetas grandes miden 580 px y las de la tercera fila 373 px, con 40 px de separación | 1200 px y las mismas proporciones |
+| Footer | Columnas en x 188, dentro del contenedor de 1064 px | Contenedor de 1200 px |
