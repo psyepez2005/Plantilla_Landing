@@ -85,20 +85,34 @@
 
 <ng-template #dots>
   @if (items.length > 1) {
-    <div class="flex justify-center gap-0.5">
-      @for (item of items; track $index) {
-        <button
-          type="button"
-          class="group flex size-6 items-center justify-center"
-          [attr.aria-label]="ui().goToSlide + ' ' + ($index + 1)"
-          [attr.aria-current]="$index === carousel.index() ? 'true' : null"
-          (click)="carousel.go($index)"
-        >
-          <span
-            class="size-2.5 rounded-full transition-colors"
-            [class]="$index === carousel.index() ? 'bg-primary' : 'bg-line group-hover:bg-secondary'"
-          ></span>
-        </button>
+    <div class="flex flex-col items-center gap-2">
+      <div class="flex justify-center gap-0.5">
+        @for (item of items; track $index) {
+          <button
+            type="button"
+            class="group flex size-6 items-center justify-center"
+            [attr.aria-label]="ui().goToSlide + ' ' + ($index + 1)"
+            [attr.aria-current]="$index === carousel.index() ? 'true' : null"
+            (click)="carousel.go($index)"
+          >
+            <span
+              class="size-2.5 rounded-full transition-colors"
+              [class]="$index === carousel.index() ? 'bg-primary' : 'bg-line group-hover:bg-secondary'"
+            ></span>
+          </button>
+        }
+      </div>
+      @if (carousel.autoplaying()) {
+        <!-- Barra que se llena hasta el siguiente comentario. Se vuelve a crear en cada cambio y se detiene con el carrusel. -->
+        <div class="h-0.5 w-12 overflow-hidden rounded-full bg-line" aria-hidden="true">
+          @for (cycle of [carousel.index()]; track cycle) {
+            <span
+              class="animate-progress block h-full rounded-full bg-primary"
+              [style.animation-duration.ms]="data().autoplayMs"
+              [style.animation-play-state]="carousel.paused() ? 'paused' : 'running'"
+            ></span>
+          }
+        </div>
       }
     </div>
   }

@@ -203,6 +203,21 @@
   animation: lp-rise var(--lp-motion-reveal-duration) var(--lp-motion-reveal-ease) both;
 }
 
+/* Barra de tiempo de un carrusel: se llena de izquierda a derecha. La duración se pone en el elemento. */
+@keyframes lp-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility animate-progress {
+  transform-origin: left;
+  animation: lp-progress linear both;
+}
+
 /*
  * Entrada al aparecer en pantalla. Las directivas appReveal y appRevealItems agregan lp-reveal y, al verse, lp-revealed.
  * Cómo entra, en el mismo elemento o en uno de adentro:
