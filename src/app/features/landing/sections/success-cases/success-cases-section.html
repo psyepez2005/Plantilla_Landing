@@ -59,11 +59,11 @@
               <li>
                 <button
                   type="button"
-                  class="w-full text-left transition-colors"
+                  class="w-full text-left transition-colors duration-(--lp-motion-hover-duration) ease-out"
                   [class]="
                     isActive
                       ? 'rounded-r-lg border-l-4 border-primary bg-surface px-6 py-4 md:px-8'
-                      : 'border-l-4 border-transparent px-6 py-1 hover:text-primary md:px-8'
+                      : 'border-l-4 border-transparent px-6 py-1 hover:border-line hover:text-primary md:px-8'
                   "
                   [attr.aria-expanded]="isActive"
                   (click)="spotlight.go($index)"
@@ -83,7 +83,7 @@
           </ul>
           @if (active(); as item) {
             <app-image
-              class="h-[240px] w-full rounded-lg md:h-[400px] lg:flex-1"
+              class="lp-hover-zoom h-[240px] w-full rounded-lg [--lp-hover-zoom:1.04] md:h-[400px] lg:flex-1"
               [src]="item.image.url"
               [alt]="item.image.alt"
             />

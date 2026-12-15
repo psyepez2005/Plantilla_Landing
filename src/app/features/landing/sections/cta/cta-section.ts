@@ -21,7 +21,7 @@ import { Reveal, RevealItems } from '../../../../shared/ui/reveal/reveal';
       @case ('v1') {
         <section
           [id]="anchorId()"
-          class="relative overflow-hidden bg-primary-dark px-5 py-14 md:py-[120px]"
+          class="lp-shine relative overflow-hidden bg-primary-dark px-5 py-14 [--lp-shine-color:color-mix(in_srgb,var(--lp-color-on-dark)_14%,transparent)] md:py-[120px]"
           [attr.aria-labelledby]="titleId"
         >
           @if (bg?.url) {

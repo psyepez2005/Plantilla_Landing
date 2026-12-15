@@ -5,7 +5,7 @@ export type AppButtonVariant = 'primary' | 'outline-light' | 'outline-dark';
 const VARIANT_CLASSES: Record<AppButtonVariant, string> = {
   primary: 'border-primary bg-primary text-on-dark hover:border-primary-dark hover:bg-primary-dark',
   'outline-light': 'border-on-dark text-on-dark hover:bg-on-dark hover:text-ink',
-  'outline-dark': 'border-ink text-ink hover:bg-ink/5',
+  'outline-dark': 'border-ink text-ink hover:bg-ink hover:text-on-dark',
 };
 
 /** Botón del diseño en sus tres estilos: relleno, con borde y con borde claro. Funciona como enlace. */

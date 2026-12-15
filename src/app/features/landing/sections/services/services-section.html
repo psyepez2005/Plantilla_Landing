@@ -91,7 +91,7 @@
         @let panelId = anchorId() + '-panel';
         @if (selected(); as item) {
           <div
-            class="lp-reveal-up flex flex-col gap-6 md:flex-row md:items-center md:gap-14"
+            class="group lp-reveal-up flex flex-col gap-6 md:flex-row md:items-center md:gap-14"
             appReveal="1"
             role="tabpanel"
             [id]="panelId"
@@ -99,12 +99,14 @@
             aria-live="polite"
           >
             <app-image
-              class="h-[220px] w-full shrink-0 rounded-lg md:h-[332px] md:w-[46%] lg:w-[555px]"
+              class="lp-hover-zoom h-[220px] w-full shrink-0 rounded-lg [--lp-hover-zoom:1.06] md:h-[332px] md:w-[46%] lg:w-[555px]"
               [src]="item.image.url"
               [alt]="item.image.alt"
             />
             <div class="flex flex-1 flex-col gap-4 md:gap-5">
-              <h3 class="font-heading text-[28px] leading-9 font-bold text-ink uppercase md:text-[40px] md:leading-12">
+              <h3
+                class="font-heading text-[28px] leading-9 font-bold text-ink uppercase transition-colors duration-(--lp-motion-hover-duration) ease-out group-hover:text-primary md:text-[40px] md:leading-12"
+              >
                 {{ item.title }}
               </h3>
               <p class="text-base leading-[26px] text-ink md:text-lg md:leading-[30px]">{{ item.description }}</p>

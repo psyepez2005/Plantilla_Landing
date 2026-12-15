@@ -6,8 +6,6 @@
   [id]="anchorId()"
   class="bg-surface-alt py-14 md:py-24"
   [attr.aria-labelledby]="titleId"
-  (mouseenter)="carousel.pause()"
-  (mouseleave)="carousel.resume()"
   (focusin)="carousel.pause()"
   (focusout)="carousel.resume()"
 >
@@ -27,6 +25,8 @@
           @if (current(); as item) {
             <figure
               [appReplayAnimation]="carousel.index()"
+              (mouseenter)="carousel.pause()"
+              (mouseleave)="carousel.resume()"
               class="animate-slide-in group/card relative overflow-hidden border border-transparent transition-[translate,box-shadow,border-color] duration-(--lp-motion-hover-duration) ease-out before:absolute before:inset-x-0 before:top-0 before:h-1 before:origin-left before:scale-x-0 before:bg-primary before:transition-transform before:duration-(--lp-motion-hover-duration) before:ease-out hover:-translate-y-1 hover:border-line hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] hover:before:scale-x-100 flex flex-col items-center gap-6 rounded-lg bg-surface px-6 pt-10 pb-8 text-center shadow-[0_12px_32px_rgba(0,0,0,0.08)] md:px-20 md:pt-14 md:pb-12"
               role="group"
               aria-roledescription="slide"
@@ -55,6 +55,8 @@
             @for (item of pair(); track $index) {
               <figure
                 [appReplayAnimation]="carousel.index()"
+                (mouseenter)="carousel.pause()"
+                (mouseleave)="carousel.resume()"
                 class="animate-slide-in group/card relative overflow-hidden border border-transparent transition-[translate,box-shadow,border-color] duration-(--lp-motion-hover-duration) ease-out before:absolute before:inset-x-0 before:top-0 before:h-1 before:origin-left before:scale-x-0 before:bg-primary before:transition-transform before:duration-(--lp-motion-hover-duration) before:ease-out hover:-translate-y-1 hover:border-line hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] hover:before:scale-x-100 flex flex-col justify-between gap-5 rounded-lg bg-surface p-6"
                 [style.animation-delay.ms]="$index * staggerMs"
                 [class]="$index > 0 ? 'max-md:hidden' : ''"

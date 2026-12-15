@@ -252,6 +252,7 @@
       "anchorId": "testimonios",
       "data": {
         "title": "Lo que dicen nuestros clientes",
+        "autoplayMs": 6000,
         "items": [
           {
             "quote": "Gracias al equipo de PuntoPymes digitalizamos la gestión de nuestro negocio. El soporte es muy bueno y las entregas siempre llegaron a tiempo.",
