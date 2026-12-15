@@ -108,6 +108,10 @@ export interface UiLabels {
   goToSlide: string;
   carousel: string;
   slide: string;
+  zoomIn: string;
+  zoomOut: string;
+  /** Nombre del grupo de botones que eligen la sucursal en el mapa. */
+  mapLocations: string;
 }
 
 export interface SectionConfig<K extends SectionKey, D> {
@@ -234,13 +238,25 @@ export interface ContactItem {
   value: string;
   /** Enlace opcional, por ejemplo a un teléfono, un correo o WhatsApp. */
   url?: string;
+  /** Sucursal del mapa que se marca al hacer clic en este dato. Es el id de una de map.locations. */
+  locationId?: string;
+}
+
+export interface MapLocation {
+  /** Identificador para enlazar la sucursal desde los datos de contacto. */
+  id: string;
+  /** Texto del botón del mapa. */
+  name: string;
+  /** Texto de la etiqueta sobre el marcador. */
+  pinLabel: string;
+  lat: number;
+  lng: number;
 }
 
 export interface MapConfig {
-  lat: number;
-  lng: number;
   zoom: number;
-  pinLabel: string;
+  /** La primera sucursal es la que se muestra al cargar. */
+  locations: MapLocation[];
 }
 
 export interface ContactData extends SectionHeading {
@@ -279,7 +295,6 @@ export interface FooterConfig {
   socialsLabel: string;
   socials: SocialLink[];
   contactItems: ContactItem[];
-  gallery: ImageAsset[];
   copyright: string;
   legalLinks: LegalLink[];
 }

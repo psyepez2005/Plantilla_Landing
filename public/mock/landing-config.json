@@ -51,7 +51,10 @@
     "next": "Siguiente",
     "goToSlide": "Ir al elemento",
     "carousel": "carrusel",
-    "slide": "elemento"
+    "slide": "elemento",
+    "zoomIn": "Acercar mapa",
+    "zoomOut": "Alejar mapa",
+    "mapLocations": "Sucursales en el mapa"
   },
   "header": {
     "navItems": [
@@ -286,12 +289,18 @@
         "eyebrow": "Contacto",
         "title": "Conversemos sobre tu proyecto",
         "items": [
-          { "icon": { "url": "mock/images/icons/ubicacion.svg", "alt": "" }, "label": "Oficina Loja:", "value": "Azuay 12606 y Bernardo Valdivieso" },
-          { "icon": { "url": "mock/images/icons/ubicacion.svg", "alt": "" }, "label": "Oficina Quito Sur:", "value": "Galte S9-78 y Rodrigo de Chávez" },
+          { "icon": { "url": "mock/images/icons/ubicacion.svg", "alt": "" }, "label": "Oficina Loja:", "value": "Azuay 12606 y Bernardo Valdivieso", "locationId": "loja" },
+          { "icon": { "url": "mock/images/icons/ubicacion.svg", "alt": "" }, "label": "Oficina Quito Sur:", "value": "Galte S9-78 y Rodrigo de Chávez", "locationId": "quito-sur" },
           { "icon": { "url": "mock/images/icons/telefono.svg", "alt": "" }, "label": "WhatsApp:", "value": "+593 96 746 0127", "url": "https://wa.me/593967460127" },
           { "icon": { "url": "mock/images/icons/correo.svg", "alt": "" }, "label": "Correo electrónico:", "value": "puntopymes@sofpymes.com", "url": "mailto:puntopymes@sofpymes.com" }
         ],
-        "map": { "lat": -3.99862, "lng": -79.20105, "zoom": 16, "pinLabel": "PuntoPymes Matriz" }
+        "map": {
+          "zoom": 16,
+          "locations": [
+            { "id": "loja", "name": "Matriz Loja", "pinLabel": "PuntoPymes Matriz", "lat": -3.99862, "lng": -79.20105 },
+            { "id": "quito-sur", "name": "Sucursal Quito Sur", "pinLabel": "PuntoPymes Quito Sur", "lat": -0.24187, "lng": -78.52295 }
+          ]
+        }
       }
     }
   },
@@ -313,10 +322,6 @@
       { "icon": { "url": "mock/images/icons/telefono-footer.svg", "alt": "Teléfono" }, "value": "+593 96 746 0127", "url": "tel:+593967460127" },
       { "icon": { "url": "mock/images/icons/reloj-footer.svg", "alt": "Horario" }, "value": "9:00 – 20:30" },
       { "icon": { "url": "mock/images/icons/ubicacion-footer.svg", "alt": "Dirección" }, "value": "Azuay 12606 y Bernardo Valdivieso, Loja" }
-    ],
-    "gallery": [
-      { "url": null, "alt": "Galería 1" },
-      { "url": null, "alt": "Galería 2" }
     ],
     "copyright": "© 2026 PuntoPymes. Todos los derechos reservados.",
     "legalLinks": [

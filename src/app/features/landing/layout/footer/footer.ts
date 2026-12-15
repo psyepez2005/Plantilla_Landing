@@ -4,7 +4,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { ContactItem } from '../../../../shared/ui/contact-item/contact-item';
 import { SocialLink } from '../../../../shared/ui/social-link/social-link';
 
-/** Pie de página: logo, redes, datos de contacto, galería y derechos reservados. */
+/** Pie de página: logo y descripción a la izquierda; redes y datos de contacto ocupan el resto del ancho. */
 @Component({
   selector: 'app-footer',
   imports: [AppImage, ContactItem, SocialLink],
@@ -12,9 +12,7 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
   host: { class: 'block' },
   template: `
     <footer class="bg-surface-dark text-on-dark">
-      <div
-        class="container-lp grid gap-8 pb-8 pt-8 md:grid-cols-2 md:gap-12 md:pb-16 md:pt-20 lg:grid-cols-[360px_360px_minmax(0,340px)] lg:justify-between lg:gap-20"
-      >
+      <div class="container-lp grid gap-8 pb-8 pt-8 md:pb-16 md:pt-20 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-20">
         <div class="flex flex-col gap-3.5 md:gap-6">
           <app-image
             class="h-[42px] w-[240px] md:h-[52px] md:w-[299px]"
@@ -37,27 +35,12 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
               }
             </ul>
           </div>
-          <ul class="flex flex-col gap-4 md:gap-6">
+          <ul class="flex flex-col gap-4 md:flex-row md:flex-wrap md:justify-between md:gap-x-10 md:gap-y-6">
             @for (item of footer().contactItems; track $index) {
               <li><app-contact-item [item]="item" tone="dark" /></li>
             }
           </ul>
         </div>
-
-        @if (footer().gallery.length) {
-          <ul class="grid grid-cols-2 gap-3 md:col-span-2 md:max-w-[340px] md:gap-4 lg:col-span-1">
-            @for (image of footer().gallery; track $index) {
-              <li>
-                <app-image
-                  class="h-[88px] w-full md:aspect-square md:h-auto"
-                  [src]="image.url"
-                  [alt]="image.alt"
-                  placeholderClass="bg-on-dark/10 text-secondary"
-                />
-              </li>
-            }
-          </ul>
-        }
       </div>
 
       <div class="bg-ink">

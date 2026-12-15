@@ -135,3 +135,14 @@ Pedidas después del Figma, con las referencias de la carpeta `microinteraccione
 - Los colores salen del tema: primario, línea y secundario.
 - Con `prefers-reduced-motion`, los cambios son instantáneos y el brillo no se repite.
 - En los elementos que tienen una entrada, las transiciones de color se suman a las de la entrada (`--lp-hover-transitions`), para que el hover no herede su espera.
+
+### Segunda tanda
+
+| Elemento | Disparador | Efecto |
+|---|---|---|
+| Botón con borde oscuro, hero v2 | Hover | Colores invertidos: fondo oscuro y letras claras |
+| Servicios v2 y v3 | Hover | Como en v1: la imagen se acerca 6 % y el título pasa a color primario |
+| Casos de éxito v3 | Hover | El caso de la lista marca su borde izquierdo y pasa a color primario. La imagen se acerca 4 % |
+| CTA v1 | Continuo | Resplandor claro que cruza la banda, el mismo `lp-shine` del CTA v2 con otro color (`--lp-shine-color`) |
+| Testimonios v1 y v2 | Automático | Avanzan solos cada 6 s (`autoplayMs` del mock). Se detienen mientras el mouse está sobre un comentario o el foco está en el carrusel |
+| Mapa de Contacto | Clic | Los datos de sucursal y los botones del mapa marcan la sucursal elegida; el mapa viaja hasta ella en 1,2 s. Con `prefers-reduced-motion` salta sin animación |

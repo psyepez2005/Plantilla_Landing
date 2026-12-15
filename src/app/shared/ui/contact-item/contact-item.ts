@@ -17,7 +17,7 @@ import { AppImage } from '../app-image/app-image';
       placeholderClass="bg-transparent"
       [showPlaceholderIcon]="false"
     />
-    <p class="text-base leading-[26px]" [class]="tone() === 'dark' ? 'text-on-dark' : 'text-ink'">
+    <span class="block text-base leading-[26px]" [class]="tone() === 'dark' ? 'text-on-dark' : 'text-ink'">
       @if (item().label) {
         <span class="font-semibold">{{ item().label }}</span>
         {{ ' ' }}
@@ -27,7 +27,7 @@ import { AppImage } from '../app-image/app-image';
       } @else {
         {{ item().value }}
       }
-    </p>
+    </span>
   `,
 })
 export class ContactItem {

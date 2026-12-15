@@ -9,7 +9,9 @@ export type IconName =
   | 'close'
   | 'quote'
   | 'image'
-  | 'map-pin';
+  | 'map-pin'
+  | 'plus'
+  | 'minus';
 
 /**
  * Íconos fijos del diseño, como flechas y menú. Toman el color del texto que los rodea.
@@ -67,6 +69,16 @@ export type IconName =
       @case ('map-pin') {
         <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 36 36" fill="none">
           <path d="M18 3C12.2 3 7.5 7.7 7.5 13.5 7.5 21.375 18 33 18 33s10.5-11.625 10.5-19.5C28.5 7.7 23.8 3 18 3Zm0 14.25a3.75 3.75 0 1 1 0-7.5 3.75 3.75 0 0 1 0 7.5Z" fill="currentColor" />
+        </svg>
+      }
+      @case ('plus') {
+        <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      }
+      @case ('minus') {
+        <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
       }
     }

@@ -323,3 +323,8 @@
   animation: lp-shine var(--lp-motion-shine-duration) ease-in-out infinite;
   pointer-events: none;
 }
+
+/* Mapa de Contacto en grises claros, para que no compita con el marcador. */
+.lp-map .leaflet-tile-pane {
+  filter: grayscale(1) brightness(1.06) contrast(0.82);
+}

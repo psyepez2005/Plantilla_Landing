@@ -103,7 +103,12 @@
 
     @if (s.contact.enabled) {
       <div class="relative" [appVariantFade]="layout('contact')">
-        <app-contact-section [data]="s.contact.data" [layout]="layout('contact')" [anchorId]="s.contact.anchorId" />
+        <app-contact-section
+          [data]="s.contact.data"
+          [layout]="layout('contact')"
+          [anchorId]="s.contact.anchorId"
+          [ui]="c.ui"
+        />
         @if (showVariantSwitcher) {
           <app-variant-switcher section="contact" [current]="layout('contact')" />
         }

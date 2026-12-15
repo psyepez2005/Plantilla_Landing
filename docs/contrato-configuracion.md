@@ -53,7 +53,7 @@ está en `docs/variantes.md`.
 ## `ui`
 
 Todos ✅, de tipo string: `openMenu`, `closeMenu`, `mainNavigation`, `previous`, `next`, `goToSlide`, `carousel`,
-`slide`. Se usan en `aria-label` y roles de los carruseles y del menú.
+`slide`, `zoomIn`, `zoomOut`, `mapLocations`. Se usan en `aria-label` y roles de los carruseles, del menú y del mapa.
 
 Los mensajes de carga y error se muestran antes de tener la configuración, así que viven en `environment.bootMessages`.
 
@@ -174,9 +174,13 @@ Se muestra justo debajo de "Sobre nosotros".
 | `items[].label` | string | ⬜ | Texto en negrita antes del valor |
 | `items[].value` | string | ✅ | |
 | `items[].url` | string | ⬜ | Convierte el valor en enlace (`tel:`, `mailto:`, `https://wa.me/…`) |
-| `map.lat` / `map.lng` | number | ✅ | Coordenadas del pin |
+| `items[].locationId` | string | ⬜ | `id` de una sucursal de `map.locations`. El dato se vuelve un botón que la marca en el mapa |
 | `map.zoom` | number | ✅ | Zoom de OpenStreetMap (1–19) |
-| `map.pinLabel` | string | ✅ | Etiqueta sobre el pin |
+| `map.locations[]` | `MapLocation` | ✅ | Sucursales. La primera se muestra al cargar. Con más de una aparecen los botones del mapa |
+| `map.locations[].id` | string | ✅ | Identificador único, el que usa `items[].locationId` |
+| `map.locations[].name` | string | ✅ | Texto del botón del mapa ("Matriz Loja") |
+| `map.locations[].pinLabel` | string | ✅ | Etiqueta sobre el marcador ("PuntoPymes Matriz") |
+| `map.locations[].lat` / `lng` | number | ✅ | Coordenadas del marcador |
 
 ## `footer`
 
@@ -189,7 +193,6 @@ Se muestra justo debajo de "Sobre nosotros".
 | `socialsLabel` | string | ✅ | Texto antes de las redes ("Síguenos") |
 | `socials[]` | `{ network: string, url: string, iconUrl: string }` | ✅ | `network` se usa como `aria-label` |
 | `contactItems[]` | `ContactItem` | ✅ | Igual que en contacto (sin `label` en el diseño) |
-| `gallery[]` | ImageAsset | ✅ | Puede ser vacío. El diseño muestra 2 |
 | `copyright` | string | ✅ | |
 | `legalLinks[]` | `{ label: string, url: string }` | ✅ | |
 
@@ -214,7 +217,7 @@ El ejemplo completo con todos los datos del diseño es `public/mock/landing-conf
     },
     "radii": { "sm": "4px", "md": "8px", "lg": "16px", "xl": "24px" }
   },
-  "ui": { "openMenu": "Abrir menú", "closeMenu": "Cerrar menú", "mainNavigation": "Navegación principal", "previous": "Anterior", "next": "Siguiente", "goToSlide": "Ir al elemento", "carousel": "carrusel", "slide": "elemento" },
+  "ui": { "openMenu": "Abrir menú", "closeMenu": "Cerrar menú", "mainNavigation": "Navegación principal", "previous": "Anterior", "next": "Siguiente", "goToSlide": "Ir al elemento", "carousel": "carrusel", "slide": "elemento", "zoomIn": "Acercar mapa", "zoomOut": "Alejar mapa", "mapLocations": "Sucursales en el mapa" },
   "header": { "navItems": [{ "label": "Inicio", "target": "inicio" }, { "label": "Contacto", "target": "contacto" }] },
   "sections": {
     "hero": {
@@ -234,7 +237,10 @@ El ejemplo completo con todos los datos del diseño es `public/mock/landing-conf
       "data": {
         "eyebrow": "Contacto", "title": "Conversemos sobre tu proyecto",
         "items": [{ "icon": { "url": "https://cdn.ejemplo.com/tel.svg", "alt": "" }, "label": "WhatsApp:", "value": "+593 96 746 0127", "url": "https://wa.me/593967460127" }],
-        "map": { "lat": -3.99862, "lng": -79.20105, "zoom": 16, "pinLabel": "PuntoPymes Matriz" }
+        "map": {
+          "zoom": 16,
+          "locations": [{ "id": "loja", "name": "Matriz Loja", "pinLabel": "PuntoPymes Matriz", "lat": -3.99862, "lng": -79.20105 }]
+        }
       }
     }
   },
