@@ -13,7 +13,7 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
   template: `
     <footer class="bg-surface-dark text-on-dark">
       <div
-        class="container-lp grid gap-8 pb-8 pt-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10 md:pb-16 md:pt-20 xl:grid-cols-[minmax(0,300px)_auto_minmax(0,1fr)] xl:gap-12"
+        class="container-lp grid gap-8 pb-8 pt-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10 md:pb-16 md:pt-20 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-16"
       >
         <div class="flex flex-col gap-3.5 md:col-span-2 md:gap-6 xl:col-span-1">
           <app-image
@@ -23,7 +23,7 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
             fit="contain"
             placeholderClass="bg-transparent text-secondary"
           />
-          <p class="text-sm leading-[22px] text-on-dark/65 md:text-base md:leading-[26px]">
+          <p class="max-w-[420px] text-sm leading-[22px] text-on-dark/65 md:max-w-[560px] md:text-base md:leading-[26px] xl:max-w-[400px]">
             {{ footer().description }}
           </p>
         </div>
@@ -37,7 +37,7 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
           </ul>
         </div>
 
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-4 md:justify-self-end">
           <p class="text-base leading-[26px] font-semibold">{{ footer().socialsLabel }}</p>
           <ul class="flex flex-col gap-3">
             @for (social of footer().socials; track social.url) {
