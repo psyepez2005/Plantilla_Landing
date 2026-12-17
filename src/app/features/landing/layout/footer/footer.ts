@@ -39,7 +39,7 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
 
         <div class="flex flex-col gap-4 md:justify-self-end">
           <p class="text-base leading-[26px] font-semibold">{{ footer().socialsLabel }}</p>
-          <ul class="flex flex-col gap-3">
+          <ul class="grid grid-cols-[repeat(2,max-content)] gap-x-5 gap-y-3">
             @for (social of footer().socials; track social.url) {
               <li><app-social-link [link]="social" [showHandle]="true" /></li>
             }
