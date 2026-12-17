@@ -44,15 +44,22 @@ marquesina de clientes, aparición de cada sección al hacer scroll con las dire
 y hover de las tarjetas de Servicios.
 Son CSS, solo mueven `transform` y `opacity`, y se desactivan con `prefers-reduced-motion`.
 
+## Vista de todos los servicios
+
+Si `sections.services.data.seeAll` existe, la sección Servicios muestra "Ver más" y lleva a una segunda vista con
+todos los servicios, en `#/servicios`. No usa el router de Angular: `ViewService` lee la dirección y elige la vista.
+Los enlaces del menú en esa vista vuelven a la landing y bajan a la sección elegida.
+
 ## Estructura
 
 ```
 src/app/
   core/models/          landing-config.model.ts (contrato y catálogo de layouts)
-  core/services/        landing-config.service.ts (+ mapper), theme.service.ts, variant-state.service.ts
+  core/services/        landing-config.service.ts (+ mapper), theme.service.ts, view.service.ts, variant-state.service.ts
   shared/ui/            app-image, app-button, section-title, icon, contact-item, social-link,
                         carousel (controlador), variant-switcher
   features/landing/     landing.page, layout/ (navbar, footer), sections/ (una carpeta por sección)
+  features/services-list/  vista con todos los servicios
 public/mock/            landing-config.json + images/
 docs/                   contrato-configuracion.md, variantes.md
 ```

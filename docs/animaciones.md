@@ -146,3 +146,17 @@ Pedidas después del Figma, con las referencias de la carpeta `microinteraccione
 | CTA v1 | Continuo | Resplandor claro que cruza la banda, el mismo `lp-shine` del CTA v2 con otro color (`--lp-shine-color`) |
 | Testimonios v1 y v2 | Automático | Avanzan solos cada 4 s (`autoplayMs` del mock). Se detienen mientras el mouse está sobre un comentario o el foco está en el carrusel, y al seguir esperan solo lo que faltaba. Una barra fina bajo los puntos se llena hasta el siguiente cambio y se detiene con el carrusel |
 | Mapa de Contacto | Clic | Los datos de sucursal y los botones del mapa marcan la sucursal elegida; el mapa viaja hasta ella en 1,2 s. Con `prefers-reduced-motion` salta sin animación |
+
+### "Ver más" de Servicios
+
+Tomado del Figma: componente `Tarjeta Ver más` (`503:2333` y su estado Hover `503:2350`) y la vista `Servicios - Listado (1440)` (`454:2245`).
+
+| Elemento | Disparador | Efecto |
+|---|---|---|
+| Tarjeta "Ver más", v1 y v2 | Hover | El velo oscuro pasa a rojo, el mosaico se acerca 10 % y el "+" gira y cambia por una flecha ↗. El título pasa a color primario |
+| Enlace "Ver más +", v3 | Hover | Pasa a color primario y el "+" gira 90° |
+| Vista de todos los servicios | Scroll | El título y cada fila aparecen y suben, uno tras otro |
+| Filas de la vista | Hover | Igual que Casos de éxito: el borde se marca, la foto se acerca 6 %, el título pasa a color primario y las demás filas se apagan un poco |
+| "Volver al inicio" | Hover | La flecha se mueve un poco a la izquierda |
+
+En Figma el hover de la tarjeta dura 744 ms (v1) y 250 ms (v2). Se usó 250 ms en las dos, como el resto de los hovers.

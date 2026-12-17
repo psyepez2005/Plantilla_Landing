@@ -156,8 +156,22 @@ export interface ServiceItem {
   description: string;
 }
 
+/** Textos del acceso "Ver más" y de la vista con todos los servicios. */
+export interface ServicesSeeAll {
+  /** Título de la tarjeta "Ver más" en v1 y v2, y texto del enlace en v3. */
+  title: string;
+  /** Texto de la tarjeta "Ver más". */
+  description: string;
+  /** Título de la vista con todos los servicios. */
+  pageTitle: string;
+  /** Texto del enlace para volver a la landing. */
+  backLabel: string;
+}
+
 export interface ServicesData extends SectionHeading {
   items: ServiceItem[];
+  /** Si existe, la sección muestra "Ver más" y la landing tiene la vista con todos los servicios. */
+  seeAll?: ServicesSeeAll;
 }
 
 export interface SuccessCase {

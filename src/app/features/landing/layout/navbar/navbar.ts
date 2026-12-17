@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   afterRenderEffect,
+  computed,
   inject,
   input,
   signal,
@@ -48,9 +49,9 @@ import { Icon } from '../../../../shared/ui/icon/icon';
               <li>
                 <a
                   class="text-label-nav flex h-full items-center px-3 transition-colors xl:px-4"
-                  [class]="item.target === active() ? 'bg-primary text-on-dark' : 'text-ink hover:text-primary'"
+                  [class]="item.target === current() ? 'bg-primary text-on-dark' : 'text-ink hover:text-primary'"
                   [href]="'#' + item.target"
-                  [attr.aria-current]="item.target === active() ? 'location' : null"
+                  [attr.aria-current]="item.target === current() ? 'location' : null"
                 >
                   {{ item.label }}
                 </a>
@@ -83,9 +84,9 @@ import { Icon } from '../../../../shared/ui/icon/icon';
                 <li>
                   <a
                     class="text-label-nav block px-6 py-4 transition-colors"
-                    [class]="item.target === active() ? 'bg-primary text-on-dark' : 'text-ink hover:bg-surface-alt'"
+                    [class]="item.target === current() ? 'bg-primary text-on-dark' : 'text-ink hover:bg-surface-alt'"
                     [href]="'#' + item.target"
-                    [attr.aria-current]="item.target === active() ? 'location' : null"
+                    [attr.aria-current]="item.target === current() ? 'location' : null"
                     (click)="closeMenu(false)"
                   >
                     {{ item.label }}
@@ -103,9 +104,12 @@ export class Navbar {
   readonly company = input.required<CompanyConfig>();
   readonly items = input.required<NavItem[]>();
   readonly ui = input.required<UiLabels>();
+  /** Enlace marcado fijo, para vistas sin secciones. Si no hay, se marca la sección que se está viendo. */
+  readonly activeTarget = input<string | null>(null);
 
   protected readonly open = signal(false);
   protected readonly active = signal<string | null>(null);
+  protected readonly current = computed(() => this.activeTarget() ?? this.active());
 
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -116,6 +120,9 @@ export class Navbar {
     afterRenderEffect(() => {
       const targets = this.items().map((item) => item.target);
       this.observer?.disconnect();
+      if (this.activeTarget()) {
+        return;
+      }
       if (!untracked(this.active) && targets.length) {
         this.active.set(targets[0]);
       }

@@ -136,6 +136,12 @@
       "data": {
         "eyebrow": "Nuestro servicios",
         "title": "Plataformas propias y desarrollo a medida",
+        "seeAll": {
+          "title": "Ver más",
+          "description": "Revisa todos nuestros servicios aquí.",
+          "pageTitle": "Todos nuestros servicios",
+          "backLabel": "Volver al inicio"
+        },
         "items": [
           {
             "image": { "url": "mock/images/services/billingsof.png", "alt": "Monitor con el dashboard empresarial de BillingSof" },

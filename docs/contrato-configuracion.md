@@ -102,6 +102,14 @@ cómo pintar el estilo `secondary` (contorno claro sobre fondo oscuro, contorno 
 | `eyebrow` | string | ✅ | |
 | `title` | string | ✅ | |
 | `items[]` | `{ image: ImageAsset, title: string, description: string }` | ✅ | El diseño está pensado para 5 ítems (v1: 2 + 3; v2: bento de 5). Con otra cantidad la cuadrícula se reparte en filas |
+| `seeAll` | `ServicesSeeAll` | ⬜ | Activa "Ver más" y la vista con todos los servicios. Con él, la v1 muestra 4 servicios y la tarjeta; la v2, 4 servicios y la tarjeta en el lugar del cuarto; la v3 agrega el enlace después de las pestañas |
+| `seeAll.title` | string | ✅ | Título de la tarjeta y texto del enlace de la v3 ("Ver más") |
+| `seeAll.description` | string | ✅ | Texto de la tarjeta ("Revisa todos nuestros servicios aquí.") |
+| `seeAll.pageTitle` | string | ✅ | Título de la vista con todos los servicios |
+| `seeAll.backLabel` | string | ✅ | Enlace para volver a la landing ("Volver al inicio") |
+
+La tarjeta "Ver más" arma su mosaico con las fotos de los primeros 4 servicios. La vista con todos los servicios se abre
+en `#/servicios` y lista todos los `items`.
 
 ### `successCases` — layouts `v1`, `v2`, `v3`
 

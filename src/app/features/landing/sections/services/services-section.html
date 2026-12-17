@@ -20,7 +20,7 @@
               </li>
             }
           </ul>
-          @if (rest().length) {
+          @if (rest().length || data().seeAll) {
             <ul
               class="-mx-5 flex snap-x snap-mandatory scroll-px-5 md:scroll-px-0 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0"
             >
@@ -37,6 +37,19 @@
                     >{{ item.title }}</h3>
                     <p class="line-clamp-4 text-base leading-[26px] md:line-clamp-3">{{ item.description }}</p>
                   </div>
+                </li>
+              }
+              @if (data().seeAll; as seeAll) {
+                <li
+                  class="lp-reveal-up flex w-[72%] shrink-0 snap-start sm:w-[45%] md:w-auto"
+                  [appReveal]="rest().length + 1 + featured().length"
+                >
+                  <app-services-see-all-card
+                    class="w-full"
+                    [seeAll]="seeAll"
+                    [images]="mosaicImages()"
+                    imageClass="h-[164px] md:h-[254px]"
+                  />
                 </li>
               }
             </ul>
@@ -70,7 +83,16 @@
               @if (i[1]; as item) {
                 <app-service-bento-card class="lp-reveal-up" appReveal="2" [item]="item" imageClass="h-[200px] lg:h-[340px]" bodyClass="p-6" />
               }
-              @if (i[3]; as item) {
+              @if (data().seeAll; as seeAll) {
+                <app-services-see-all-card
+                  class="lp-reveal-up"
+                  appReveal="4"
+                  variant="bento"
+                  [seeAll]="seeAll"
+                  [images]="mosaicImages()"
+                  imageClass="h-[200px] lg:h-[160px]"
+                />
+              } @else if (i[3]; as item) {
                 <app-service-bento-card class="lp-reveal-up" appReveal="4" [item]="item" imageClass="h-[200px] lg:h-[160px]" bodyClass="p-5" />
               }
             </div>
@@ -114,26 +136,41 @@
           </div>
         }
         <div class="lp-reveal-up flex flex-col gap-4 md:flex-row md:items-center md:justify-between" appReveal="2">
-          <div class="flex flex-wrap items-center gap-2 md:gap-3" role="tablist" (keydown)="onTabKeydown($event)">
-            @for (item of items(); track $index) {
-              @let active = $index === selector.index();
-              <button
-                type="button"
-                role="tab"
-                class="py-2 text-[13px] leading-[19.5px] transition-colors"
-                [class]="
-                  active
-                    ? 'rounded-sm bg-accent/8 px-4 font-label font-semibold text-accent'
-                    : 'rounded-md px-3.5 font-medium text-body hover:text-accent'
-                "
-                [id]="tabsId + '-' + $index"
-                [attr.aria-selected]="active"
-                [attr.aria-controls]="panelId"
-                [attr.tabindex]="active ? 0 : -1"
-                (click)="selector.go($index)"
+          <div class="flex flex-wrap items-center gap-2 md:gap-3">
+            <div class="flex flex-wrap items-center gap-2 md:gap-3" role="tablist" (keydown)="onTabKeydown($event)">
+              @for (item of items(); track $index) {
+                @let active = $index === selector.index();
+                <button
+                  type="button"
+                  role="tab"
+                  class="py-2 text-[13px] leading-[19.5px] transition-colors"
+                  [class]="
+                    active
+                      ? 'rounded-sm bg-accent/8 px-4 font-label font-semibold text-accent'
+                      : 'rounded-md px-3.5 font-medium text-body hover:text-accent'
+                  "
+                  [id]="tabsId + '-' + $index"
+                  [attr.aria-selected]="active"
+                  [attr.aria-controls]="panelId"
+                  [attr.tabindex]="active ? 0 : -1"
+                  (click)="selector.go($index)"
+                >
+                  {{ item.title }}
+                </button>
+              }
+            </div>
+            @if (data().seeAll; as seeAll) {
+              <a
+                class="group flex items-center gap-1.5 rounded-md px-3.5 py-2 text-[13px] leading-[19.5px] font-medium text-primary-dark transition-colors duration-(--lp-motion-hover-duration) ease-out hover:text-primary"
+                [href]="seeAllHref"
               >
-                {{ item.title }}
-              </button>
+                {{ seeAll.title }}
+                <app-icon
+                  name="plus"
+                  [size]="12"
+                  class="transition-[rotate] duration-(--lp-motion-hover-duration) ease-out group-hover:rotate-90"
+                />
+              </a>
             }
           </div>
           <div class="flex gap-2 self-end md:self-auto">
