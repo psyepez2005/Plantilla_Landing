@@ -198,9 +198,9 @@ Se muestra justo debajo de "Sobre nosotros".
 | `brand.name` | string | ✅ | |
 | `brand.descriptor` | string | ✅ | |
 | `description` | string | ✅ | |
-| `socialsLabel` | string | ✅ | Texto antes de las redes ("Síguenos") |
-| `socials[]` | `{ network: string, url: string, iconUrl: string }` | ✅ | `network` se usa como `aria-label` |
-| `contactItems[]` | `ContactItem` | ✅ | Igual que en contacto (sin `label` en el diseño) |
+| `socialsLabel` | string | ✅ | Título de la columna de redes ("Síguenos") |
+| `socials[]` | `{ network: string, url: string, iconUrl: string }` | ✅ | Se muestra el ícono y la `url` completa como texto. `network` es el texto alternativo del ícono |
+| `contactItems[]` | `ContactItem` | ✅ | Igual que en contacto (sin `label` en el diseño). Teléfono, horario y ubicaciones se listan en la columna del centro |
 | `copyright` | string | ✅ | |
 | `legalLinks[]` | `{ label: string, url: string }` | ✅ | |
 
