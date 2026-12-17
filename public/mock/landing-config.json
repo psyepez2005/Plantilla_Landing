@@ -317,12 +317,13 @@
       "descriptor": "Software development center"
     },
     "description": "Somos una organización que contribuye al desarrollo de las empresas mediante sistemas tecnológicos que facilitan su funcionamiento.",
+    "contactLabel": "Contáctanos",
     "socialsLabel": "Síguenos",
     "socials": [
-      { "network": "Facebook", "url": "https://www.facebook.com/puntopymes", "iconUrl": "mock/images/icons/facebook.svg" },
-      { "network": "Instagram", "url": "https://www.instagram.com/puntopymes", "iconUrl": "mock/images/icons/instagram.svg" },
-      { "network": "LinkedIn", "url": "https://www.linkedin.com/company/puntopymes", "iconUrl": "mock/images/icons/linkedin.svg" },
-      { "network": "YouTube", "url": "https://www.youtube.com/@puntopymes", "iconUrl": "mock/images/icons/youtube.svg" }
+      { "network": "Facebook", "url": "https://www.facebook.com/puntopymes", "handle": "@puntopymes", "iconUrl": "mock/images/icons/facebook.svg" },
+      { "network": "Instagram", "url": "https://www.instagram.com/puntopymes", "handle": "@puntopymes", "iconUrl": "mock/images/icons/instagram.svg" },
+      { "network": "LinkedIn", "url": "https://www.linkedin.com/company/puntopymes", "handle": "PuntoPymes", "iconUrl": "mock/images/icons/linkedin.svg" },
+      { "network": "YouTube", "url": "https://www.youtube.com/@puntopymes", "handle": "@puntopymes", "iconUrl": "mock/images/icons/youtube.svg" }
     ],
     "contactItems": [
       { "icon": { "url": "mock/images/icons/telefono-footer.svg", "alt": "Teléfono" }, "value": "+593 96 746 0127", "url": "tel:+593967460127" },

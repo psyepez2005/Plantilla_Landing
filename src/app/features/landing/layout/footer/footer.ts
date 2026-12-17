@@ -4,7 +4,7 @@ import { AppImage } from '../../../../shared/ui/app-image/app-image';
 import { ContactItem } from '../../../../shared/ui/contact-item/contact-item';
 import { SocialLink } from '../../../../shared/ui/social-link/social-link';
 
-/** Pie de página: logo y descripción a la izquierda, datos de contacto en una lista al centro y redes con su dirección a la derecha. */
+/** Pie de página: logo y descripción a la izquierda, datos de contacto en una lista al centro y redes con su usuario a la derecha. */
 @Component({
   selector: 'app-footer',
   imports: [AppImage, ContactItem, SocialLink],
@@ -13,9 +13,9 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
   template: `
     <footer class="bg-surface-dark text-on-dark">
       <div
-        class="container-lp grid gap-8 pb-8 pt-8 md:gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-x-12 md:pb-16 md:pt-20 xl:grid-cols-[minmax(0,300px)_auto_minmax(0,1fr)] xl:gap-12"
+        class="container-lp grid gap-8 pb-8 pt-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10 md:pb-16 md:pt-20 xl:grid-cols-[minmax(0,300px)_auto_minmax(0,1fr)] xl:gap-12"
       >
-        <div class="flex flex-col gap-3.5 md:gap-6 lg:col-span-2 xl:col-span-1">
+        <div class="flex flex-col gap-3.5 md:col-span-2 md:gap-6 xl:col-span-1">
           <app-image
             class="h-[42px] w-[240px] md:h-[52px] md:w-[299px]"
             [src]="footer().brand.logo.url"
@@ -28,17 +28,20 @@ import { SocialLink } from '../../../../shared/ui/social-link/social-link';
           </p>
         </div>
 
-        <ul class="flex flex-col gap-4">
-          @for (item of footer().contactItems; track $index) {
-            <li><app-contact-item [item]="item" tone="dark" /></li>
-          }
-        </ul>
+        <div class="flex flex-col gap-4">
+          <p class="text-base leading-[26px] font-semibold">{{ footer().contactLabel }}</p>
+          <ul class="flex flex-col gap-4">
+            @for (item of footer().contactItems; track $index) {
+              <li><app-contact-item [item]="item" tone="dark" /></li>
+            }
+          </ul>
+        </div>
 
         <div class="flex flex-col gap-4">
           <p class="text-base leading-[26px] font-semibold">{{ footer().socialsLabel }}</p>
           <ul class="flex flex-col gap-3">
             @for (social of footer().socials; track social.url) {
-              <li><app-social-link [link]="social" [showUrl]="true" /></li>
+              <li><app-social-link [link]="social" [showHandle]="true" /></li>
             }
           </ul>
         </div>

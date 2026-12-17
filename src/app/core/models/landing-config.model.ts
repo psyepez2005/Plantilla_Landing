@@ -218,6 +218,8 @@ export interface SocialLink {
   network: string;
   url: string;
   iconUrl: string;
+  /** Usuario o nombre de la cuenta, por ejemplo @puntopymes. Si no hay, se muestra el nombre de la red. */
+  handle?: string;
 }
 
 export interface TeamMember {
@@ -306,6 +308,7 @@ export interface LegalLink {
 export interface FooterConfig {
   brand: FooterBrand;
   description: string;
+  contactLabel: string;
   socialsLabel: string;
   socials: SocialLink[];
   contactItems: ContactItem[];
